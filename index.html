@@ -1,2312 +1,2296 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Alberto Watch Company — Fine Timepieces, Repair &amp; Appraisal</title>
-  <!-- Bootstrap 5 CSS -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
-  <!-- Google Fonts: Classic Editorial Serif + Clean Sans -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --canvas: #eae2d3;
-      --canvas-light: #f3ede1;
-      --surface: #fffdf9;
-      --surface-warm: #f4eee2;
-      --burgundy-deep: #2c0e17;
-      --burgundy-mid: #471826;
-      --burgundy-soft: #f5e6ea;
-      --ink-dark: #231117;
-      --ink-body: #3d2b30;
-      --ink-muted: #6d5b61;
-      --gold: #b58932;
-      --gold-bright: #ddb65d;
-      --gold-tint: #f8f1df;
-      --hairline: #dfd4c2;
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alberto | Luxury Watch Company</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg: #0b0b0b;
+    --surface: #141414;
+    --surface-light: #1d1d1d;
+    --gold: #c9a45c;
+    --gold-light: #e4c887;
+    --white: #ffffff;
+    --muted: #a4a4a4;
+    --border: rgba(201,164,92,.2);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+    padding-bottom: 32px;
+}
+
+a {
+    text-decoration: none;
+}
+
+img {
+    max-width: 100%;
+}
+
+.announcement {
+    background: var(--gold);
+    color: #111;
+    text-align: center;
+    padding: 9px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 700;
+}
+
+.navbar {
+    background: #000000;
+    border-bottom: 1px solid var(--border);
+    padding: 18px 0;
+    z-index: 1000;
+}
+
+
+.navbar-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 29px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    line-height: 1;
+}
+
+.navbar-brand span,
+.footer-logo span {
+    color: var(--gold);
+}
+
+.navbar-brand small {
+    display: block;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 8px;
+    letter-spacing: 4px;
+    text-align: center;
+    margin-top: 6px;
+}
+
+.navbar-nav {
+    gap: 10px;
+}
+
+.nav-link {
+    color: #ddd !important;
+    font-size: 12px;
+    transition: .3s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--gold) !important;
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.visitor-count {
+    color: var(--gold);
+    font-size: 13px;
+}
+
+.cart-button {
+    background: transparent;
+    color: white;
+    border: 0;
+    font-size: 20px;
+    position: relative;
+}
+
+#cartCount {
+    position: absolute;
+    top: -8px;
+    right: -9px;
+    background: var(--gold);
+    color: #111;
+    border-radius: 50%;
+    font-size: 10px;
+    width: 17px;
+    height: 17px;
+    display: grid;
+    place-items: center;
+}
+
+.hero {
+    min-height: 680px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    background: url('https://images.unsplash.com/photo-1524805444758-089113d48a6d?w=1800') center/cover no-repeat;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(0,0,0,.96), rgba(0,0,0,.75), rgba(0,0,0,.2));
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.hero-text {
+    max-width: 650px;
+}
+
+.eyebrow {
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 4px;
+    font-weight: 700;
+    display: inline-block;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(48px, 7vw, 85px);
+    line-height: 1.1;
+    margin-bottom: 22px;
+}
+
+.hero h1 span,
+.section-heading h2 span,
+.technology-section h2 span,
+.about-section h2 span,
+.home-feature h2 span,
+.home-banner h2 span,
+.page-banner h1 span {
+    color: var(--gold);
+}
+
+.hero-text p,
+.section-heading p {
+    max-width: 500px;
+    color: var(--muted);
+    line-height: 1.9;
+    font-size: 14px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 35px;
+}
+
+.btn-gold {
+    background: var(--gold);
+    color: #101010;
+    border: 1px solid var(--gold);
+    padding: 13px 27px;
+    border-radius: 0;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    transition: .3s;
+}
+
+.btn-gold:hover {
+    background: var(--gold-light);
+    color: #111;
+    transform: translateY(-3px);
+}
+
+.btn-outline-light {
+    border-radius: 0;
+    padding: 13px 27px;
+    font-size: 12px;
+}
+
+.hero-caption {
+    position: absolute;
+    right: 12px;
+    bottom: -120px;
+    color: #aaa;
+    font-size: 9px;
+    letter-spacing: 3px;
+}
+
+.highlights {
+    background: #111;
+    border-bottom: 1px solid var(--border);
+    padding: 40px 0;
+}
+
+.highlights i {
+    color: var(--gold);
+    font-size: 28px;
+}
+
+.highlights h6 {
+    margin-top: 13px;
+    font-size: 13px;
+}
+
+.highlights p {
+    color: var(--muted);
+    font-size: 11px;
+    margin-bottom: 0;
+}
+
+.section-padding {
+    padding: 100px 0;
+}
+
+.section-heading {
+    margin-bottom: 50px;
+}
+
+.section-heading h2,
+.technology-section h2,
+.about-section h2,
+.home-feature h2,
+.home-banner h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 4vw, 47px);
+    margin-bottom: 15px;
+}
+
+.section-heading p {
+    margin: auto;
+}
+
+.page-banner {
+    min-height: 340px;
+    display: flex;
+    align-items: center;
+    background: linear-gradient(90deg, rgba(0,0,0,.97), rgba(0,0,0,.55)), url('https://images.unsplash.com/photo-1524805444758-089113d48a6d?w=1800') center/cover;
+    border-bottom: 1px solid var(--border);
+}
+
+.page-banner h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 6vw, 65px);
+    margin-bottom: 15px;
+}
+
+.page-banner p {
+    color: #bbb;
+    font-size: 14px;
+}
+
+.muted {
+    color: var(--muted);
+    line-height: 1.9;
+}
+
+.category-filters {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 40px;
+}
+
+.filter-btn {
+    background: transparent;
+    color: #aaa;
+    border: 1px solid #333;
+    padding: 10px 22px;
+    font-size: 11px;
+    transition: .3s;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background: var(--gold);
+    color: #111;
+    border-color: var(--gold);
+}
+
+.product-card {
+    background: var(--surface);
+    height: 100%;
+    border: 1px solid #222;
+    transition: .35s;
+    overflow: hidden;
+}
+
+.product-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--gold);
+}
+
+.product-image {
+    position: relative;
+    overflow: hidden;
+    background: #191919;
+    height: 270px;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .5s;
+}
+
+.product-card:hover .product-image img {
+    transform: scale(1.08);
+}
+
+.product-tag {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: var(--gold);
+    color: #111;
+    padding: 6px 12px;
+    font-size: 9px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.product-info {
+    padding: 22px;
+}
+
+.product-category {
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.product-info h5 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    margin: 10px 0;
+}
+
+.product-price {
+    color: var(--gold-light);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.product-info p {
+    color: var(--muted);
+    font-size: 12px;
+    min-height: 38px;
+    line-height: 1.7;
+}
+
+.product-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 18px;
+}
+
+.product-actions button {
+    flex: 1;
+    font-size: 10px;
+    padding: 10px 5px;
+}
+
+.btn-outline-gold {
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    background: transparent;
+    padding: 12px 25px;
+    border-radius: 0;
+    font-size: 11px;
+    transition: .3s;
+}
+
+.btn-outline-gold:hover {
+    background: var(--gold);
+    color: #111;
+}
+
+.home-feature,
+.technology-section,
+.gallery-section,
+.price-section {
+    background: #111;
+}
+
+.home-feature {
+    padding: 100px 0;
+}
+
+.feature-image,
+.about-image,
+.technology-image {
+    width: 100%;
+    height: 470px;
+    object-fit: cover;
+}
+
+.home-feature p {
+    color: var(--muted);
+    line-height: 1.9;
+    margin-bottom: 25px;
+}
+
+.home-banner {
+    padding: 90px 15px;
+    text-align: center;
+    background: linear-gradient(120deg, #17130d, #171717);
+}
+
+.home-banner p {
+    color: var(--muted);
+    margin: 20px 0 30px;
+}
+
+.technology-section {
+    padding: 100px 0;
+}
+
+.info-card {
+    height: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 35px 25px;
+    transition: .3s;
+}
+
+.info-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--gold);
+}
+
+.info-card i {
+    color: var(--gold);
+    font-size: 30px;
+    display: block;
+    margin-bottom: 20px;
+}
+
+.info-card h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.info-card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+.price-table {
+    border: 1px solid var(--border);
+}
+
+.price-table table {
+    margin: 0;
+    color: white;
+}
+
+.price-table th {
+    background: #1c1c1c;
+    color: var(--gold);
+    padding: 18px;
+    font-size: 12px;
+}
+
+.price-table td {
+    background: #111;
+    color: #ccc;
+    padding: 17px;
+    border-color: #292929;
+    font-size: 12px;
+}
+
+.price-table tr:hover td {
+    background: #1b1b1b;
+}
+
+.gallery-item {
+    height: 300px;
+    overflow: hidden;
+    cursor: pointer;
+    background: #191919;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .5s;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.08);
+    filter: brightness(.7);
+}
+
+.store-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 50px 25px;
+}
+
+.store-card > i {
+    font-size: 40px;
+    color: var(--gold);
+}
+
+.store-card h2 {
+    font-family: 'Playfair Display', serif;
+    margin: 20px 0;
+}
+
+.store-card p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.store-details {
+    margin-top: 30px;
+}
+
+.store-details i {
+    color: var(--gold);
+    margin-right: 10px;
+}
+
+.about-section {
+    background: #111;
+}
+
+.about-section p {
+    margin-bottom: 20px;
+}
+
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.contact-info i {
+    color: var(--gold);
+    font-size: 25px;
+}
+
+.contact-info h5 {
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+.contact-info p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.contact-form {
+    background: var(--surface);
+    padding: 30px;
+    border: 1px solid #252525;
+}
+
+.form-control {
+    background: #0d0d0d;
+    border: 1px solid #333;
+    color: white;
+    border-radius: 0;
+    padding: 13px;
+    font-size: 12px;
+}
+
+.form-control:focus {
+    background: #0d0d0d;
+    color: white;
+    border-color: var(--gold);
+    box-shadow: none;
+}
+
+.form-control::placeholder {
+    color: #888;
+}
+
+footer {
+    padding: 45px 0 25px;
+    text-align: center;
+    background: #080808;
+}
+
+.footer-logo {
+    color: white;
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    letter-spacing: 3px;
+}
+
+footer p {
+    color: var(--muted);
+    font-size: 12px;
+    margin: 15px 0;
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin: 25px 0;
+}
+
+.social-links a {
+    color: var(--gold);
+    font-size: 19px;
+}
+
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+    margin: 25px 0;
+}
+
+.footer-links a {
+    color: #aaa;
+    font-size: 12px;
+    transition: .3s;
+}
+
+.footer-links a:hover {
+    color: var(--gold);
+}
+
+.footer-bottom {
+    border-top: 1px solid #222;
+    padding-top: 22px;
+    color: #777;
+    font-size: 11px;
+}
+
+.product-modal {
+    background: #141414;
+    color: white;
+    border: 1px solid var(--border);
+    border-radius: 0;
+}
+
+.modal-product-image {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+}
+
+.modal-product-info h3 {
+    font-family: 'Playfair Display', serif;
+}
+
+.modal-product-info p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid #333;
+}
+
+.cart-item h6 {
+    font-size: 13px;
+}
+
+.cart-item p {
+    color: var(--gold);
+    font-size: 12px;
+    margin: 0;
+}
+
+.cart-item button {
+    background: none;
+    color: #e77;
+    border: none;
+}
+
+.ticker {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1050;
+    background: var(--gold);
+    color: #111;
+    overflow: hidden;
+    height: 32px;
+    display: flex;
+    align-items: center;
+}
+
+.ticker-content {
+    display: flex;
+    gap: 70px;
+    white-space: nowrap;
+    width: max-content;
+    padding-left: 100%;
+    animation: tickerMove 28s linear infinite;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+@keyframes tickerMove {
+    from { transform: translateX(0); }
+    to { transform: translateX(-100%); }
+}
+
+@media(max-width: 991px) {
+    .navbar-nav {
+        padding: 20px 0;
     }
 
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      padding-bottom: 58px;
-      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      color: var(--ink-body);
-      background-color: var(--canvas);
-      background-image:
-        radial-gradient(circle at 10% 4%, rgba(181, 137, 50, 0.14), transparent 38%),
-        radial-gradient(circle at 90% 18%, rgba(44, 14, 23, 0.08), transparent 44%),
-        radial-gradient(circle at 50% 95%, rgba(181, 137, 50, 0.10), transparent 42%),
-        linear-gradient(180deg, #efe8da 0%, #eae2d3 55%, #e4dac8 100%);
-      background-attachment: fixed;
-      min-height: 100vh;
-      line-height: 1.65;
-      overflow-x: hidden;
+    .nav-actions {
+        padding-bottom: 15px;
     }
 
-    h1, h2, h3, h4, .editorial-serif {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      color: var(--ink-dark);
-      font-weight: 600;
-      letter-spacing: 0.25px;
+    .hero {
+        min-height: 600px;
+        background-position: 60% center;
     }
 
-    /* Sticky Royal Burgundy Header */
-    .top-header {
-      position: sticky;
-      top: 0;
-      z-index: 1030;
-      background: linear-gradient(90deg, #1e080f 0%, var(--burgundy-deep) 50%, #3d1421 100%);
-      border-bottom: 2px solid var(--gold);
-      box-shadow: 0 6px 24px rgba(30, 8, 15, 0.28);
+    .hero-overlay {
+        background: rgba(0,0,0,.78);
+    }
+}
+
+@media(max-width: 576px) {
+    .section-padding,
+    .home-feature,
+    .technology-section {
+        padding: 70px 0;
     }
 
-    .brand-lockup {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      text-decoration: none;
-      cursor: pointer;
-    }
-    .brand-logo-svg {
-      transition: transform 0.35s ease;
-    }
-    .brand-lockup:hover .brand-logo-svg {
-      transform: rotate(6deg) scale(1.04);
-    }
-    .brand-title {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 1.52rem;
-      font-weight: 700;
-      color: #fdfaf3;
-      line-height: 1.0;
-      letter-spacing: 2px;
-    }
-    .brand-sub {
-      font-size: 0.63rem;
-      text-transform: uppercase;
-      letter-spacing: 2.3px;
-      color: var(--gold-bright);
-      display: block;
-      margin-top: 3px;
+    .hero {
+        min-height: 570px;
     }
 
-    /* Header Pills: Wishlist + Visitor Counter */
-    .visitor-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(221, 182, 93, 0.48);
-      border-radius: 999px;
-      padding: 4px 12px 4px 7px;
-      font-size: 0.77rem;
-      color: #f3ece0;
-      white-space: nowrap;
-    }
-    .visitor-pill strong {
-      color: var(--gold-bright);
-      font-weight: 700;
-      font-size: 0.87rem;
-    }
-    .wishlist-nav-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      background: rgba(221, 182, 93, 0.14);
-      border: 1px solid rgba(221, 182, 93, 0.5);
-      color: #fdfaf3;
-      border-radius: 999px;
-      padding: 4px 12px;
-      font-size: 0.77rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      white-space: nowrap;
-    }
-    .wishlist-nav-btn:hover {
-      background: var(--gold);
-      border-color: var(--gold);
-      color: #ffffff;
+    .hero h1 {
+        font-size: 48px;
     }
 
-    /* Navigation Links: Hover + Clicked Active Color States */
-    .navbar-nav .nav-link {
-      color: #f0e8db !important;
-      font-size: 0.83rem;
-      font-weight: 500;
-      letter-spacing: 0.3px;
-      padding: 0.52rem 0.68rem !important;
-      border-bottom: 2px solid transparent;
-      border-radius: 5px 5px 0 0;
-      transition: color 0.22s ease, border-color 0.22s ease, background-color 0.22s ease;
-      cursor: pointer;
-    }
-    .navbar-nav .nav-link:hover {
-      color: #fae1a4 !important;
-      background-color: rgba(221, 182, 93, 0.15);
-    }
-    .navbar-nav .nav-link.active {
-      color: var(--gold-bright) !important;
-      border-bottom: 2px solid var(--gold-bright);
-      background-color: rgba(221, 182, 93, 0.1);
-      font-weight: 600;
+    .hero-caption {
+        display: none;
     }
 
-    /* Fade-In / Fade-Out Products Dropdown */
-    .products-dropdown-wrap { position: relative; }
-    .custom-dropdown-menu {
-      display: none;
-      position: absolute;
-      top: 100%;
-      left: 0;
-      min-width: 232px;
-      background: var(--surface);
-      border: 1px solid var(--hairline);
-      border-top: 3px solid var(--gold);
-      border-radius: 0 0 10px 10px;
-      padding: 8px;
-      box-shadow: 0 18px 38px rgba(44, 14, 23, 0.2);
-      z-index: 1050;
-    }
-    .custom-dropdown-menu a {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 8px 12px;
-      color: var(--ink-dark);
-      text-decoration: none;
-      font-size: 0.85rem;
-      font-weight: 500;
-      border-radius: 6px;
-      transition: background-color 0.2s ease, color 0.2s ease, padding-left 0.2s ease;
-      cursor: pointer;
-    }
-    .custom-dropdown-menu a:hover {
-      background-color: var(--gold-tint);
-      color: var(--burgundy-deep);
-      padding-left: 16px;
+    .feature-image,
+    .about-image,
+    .technology-image {
+        height: 300px;
     }
 
-    /* SPA Sections */
-    .spa-section { display: none; padding: 40px 0 64px; }
-    .spa-section.active-section { display: block; }
-
-    /* World Horology Timezone Strip */
-    .world-clock-strip {
-      background: linear-gradient(90deg, var(--burgundy-deep), var(--burgundy-mid));
-      border: 1px solid rgba(221, 182, 93, 0.42);
-      border-radius: 12px;
-      padding: 13px 22px;
-      color: #f6efe2;
-      margin-bottom: 26px;
-      box-shadow: 0 10px 24px rgba(44, 14, 23, 0.14);
-    }
-    .clock-city {
-      font-size: 0.68rem;
-      text-transform: uppercase;
-      letter-spacing: 1.8px;
-      color: var(--gold-bright);
-      display: block;
-    }
-    .clock-readout {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 1.26rem;
-      font-weight: 700;
-      color: #ffffff;
-      letter-spacing: 0.5px;
+    .product-image {
+        height: 240px;
     }
 
-    /* Editorial Hero Banner */
-    .hero-editorial {
-      background: var(--surface);
-      border: 1px solid var(--hairline);
-      border-radius: 16px;
-      overflow: hidden;
-      box-shadow: 0 16px 38px rgba(44, 14, 23, 0.10);
-    }
-    .hero-copy-pad { padding: 46px 42px; }
-    .eyebrow-tag {
-      display: inline-block;
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 2.2px;
-      color: var(--gold);
-      margin-bottom: 10px;
-    }
-    .hero-title {
-      font-size: clamp(2.15rem, 3.8vw, 3.35rem);
-      line-height: 1.12;
-      color: var(--burgundy-deep);
-      margin-bottom: 16px;
-    }
-    .short-para {
-      color: var(--ink-muted);
-      font-size: 0.96rem;
-      line-height: 1.68;
-      max-width: 590px;
-    }
-    .hero-photo-wrap {
-      position: relative;
-      height: 100%;
-      min-height: 400px;
-      background: var(--burgundy-deep);
-    }
-    .hero-photo-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .hero-photo-caption {
-      position: absolute;
-      bottom: 16px;
-      left: 16px;
-      right: 16px;
-      background: rgba(44, 14, 23, 0.90);
-      color: #fdfaf3;
-      padding: 11px 15px;
-      border-radius: 8px;
-      font-size: 0.8rem;
-      border-left: 3px solid var(--gold-bright);
+    .contact-form {
+        padding: 20px;
     }
 
-    /* Buttons */
-    .btn-heritage {
-      background-color: var(--burgundy-deep);
-      color: #fdfaf3;
-      border: 1px solid var(--burgundy-deep);
-      border-radius: 7px;
-      padding: 10px 24px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      letter-spacing: 0.3px;
-      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
-    }
-    .btn-heritage:hover {
-      background-color: var(--gold);
-      border-color: var(--gold);
-      color: #ffffff;
-      transform: translateY(-1px);
-      box-shadow: 0 8px 20px rgba(181, 137, 50, 0.32);
-    }
-    .btn-outline-heritage {
-      background-color: transparent;
-      color: var(--burgundy-deep);
-      border: 1px solid var(--burgundy-deep);
-      border-radius: 7px;
-      padding: 10px 22px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      transition: all 0.2s ease;
-    }
-    .btn-outline-heritage:hover {
-      background-color: var(--burgundy-deep);
-      color: #ffffff;
-    }
-    .btn-compare-toggle {
-      background: var(--gold-tint);
-      color: var(--burgundy-deep);
-      border: 1px solid rgba(181, 137, 50, 0.45);
-      border-radius: 6px;
-      padding: 3px 9px;
-      font-size: 0.74rem;
-      font-weight: 600;
-      transition: all 0.2s ease;
-    }
-    .btn-compare-toggle:hover,
-    .btn-compare-toggle.selected {
-      background: var(--gold);
-      color: #ffffff;
-      border-color: var(--gold);
-    }
-    .btn-wish-toggle {
-      background: #ffffff;
-      color: var(--ink-muted);
-      border: 1px solid var(--hairline);
-      border-radius: 6px;
-      padding: 3px 8px;
-      font-size: 0.82rem;
-      line-height: 1.2;
-      transition: all 0.2s ease;
-    }
-    .btn-wish-toggle:hover,
-    .btn-wish-toggle.saved {
-      background: var(--burgundy-soft);
-      color: #8b1d3b;
-      border-color: #c77c90;
+    .footer-links {
+        gap: 15px;
     }
 
-    /* Editorial Cards */
-    .boutique-card {
-      background: var(--surface);
-      border: 1px solid var(--hairline);
-      border-radius: 12px;
-      padding: 22px;
-      height: 100%;
-      box-shadow: 0 4px 14px rgba(44, 14, 23, 0.04);
-      transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+    .page-banner {
+        min-height: 280px;
     }
-    .boutique-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--gold-bright);
-      box-shadow: 0 16px 32px rgba(44, 14, 23, 0.11);
+}
+
+.social-contact {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 12px 0;
+    margin: 0;
+    text-decoration: none;
+    color: inherit;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    transition: 0.3s ease;
+}
+
+.social-contact:hover {
+    color: #E1306C;
+}
+
+.social-contact > i:first-child {
+    font-size: 28px;
+    color: #E1306C;
+}
+
+.social-contact h5 {
+    margin: 0;
+    font-weight: 600;
+}
+
+.social-contact p {
+    margin: 4px 0 0;
+    color: #999;
+    font-size: 14px;
+}
+
+.social-contact .instagram-arrow {
+    margin-left: auto;
+    font-size: 18px;
+    color: #E1306C;
+}
+
+.social-contact {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 12px 0;
+    margin: 0;
+    text-decoration: none;
+    color: inherit;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    transition: 0.3s ease;
+}
+
+.social-contact:hover {
+    color: #E1306C;
+}
+
+.social-contact > i:first-child {
+    font-size: 28px;
+    color: #E1306C;
+}
+
+.social-contact h5 {
+    margin: 0;
+    font-weight: 600;
+}
+
+.social-contact p {
+    margin: 4px 0 0;
+    color: #999;
+    font-size: 14px;
+}
+
+.social-contact .instagram-arrow {
+    margin-left: auto;
+    font-size: 18px;
+    color: #E1306C;
+}
+
+.navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    line-height: 1;
+    padding: 0;
+}
+
+.navbar-brand img {
+    width: 75px;
+    height: 75px;
+    object-fit: contain;
+    display: block;
+    margin: 0;
+}
+
+.navbar-brand span {
+    display: flex;
+    flex-direction: column;
+    color: var(--gold);
+}
+
+.navbar-brand small {
+    display: block;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 8px;
+    letter-spacing: 3px;
+    margin-top: 5px;
+}
+.navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    line-height: 1;
+    padding: 0;
+}
+
+.navbar-brand img.brand-logo {
+    width: 75px;
+    height: 75px;
+    object-fit: contain;
+    display: block;
+    margin: 0;
+    flex-shrink: 0;
+}
+
+.navbar-brand span {
+    display: flex;
+    flex-direction: column;
+    color: var(--gold);
+}
+
+.navbar-brand small {
+    display: block;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 8px;
+    letter-spacing: 3px;
+    margin-top: 5px;
+    color: var(--gold);
+}
+.navbar-brand span {
+    color: #c9a45c !important;
+}
+
+.navbar-brand small {
+    color: #ffffff !important;
+}
+.map-container iframe {
+    width: 100%;
+    height: 150px;
+    border: 0;
+}/* CART DRAWER */
+
+.cart-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 1998;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.3s ease;
+}
+
+.cart-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.cart-drawer {
+    position: fixed;
+    top: 0;
+    right: -450px;
+    width: 420px;
+    max-width: 100%;
+    height: 100vh;
+    background: #111;
+    border-left: 1px solid #c9a45c;
+    z-index: 1999;
+    display: flex;
+    flex-direction: column;
+    transition: right 0.35s ease;
+    color: #fff;
+}
+
+.cart-drawer.active {
+    right: 0;
+}
+
+.cart-drawer-header {
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #333;
+}
+
+.cart-drawer-header h3 {
+    font-family: 'Playfair Display', serif;
+    margin: 0;
+}
+
+.cart-close {
+    background: transparent;
+    border: none;
+    color: #c9a45c;
+    font-size: 22px;
+}
+
+.cart-drawer-items {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+}
+
+.drawer-cart-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 15px 0;
+    border-bottom: 1px solid #333;
+}
+
+.drawer-cart-item img {
+    width: 75px;
+    height: 85px;
+    object-fit: cover;
+}
+
+.drawer-item-info {
+    flex: 1;
+}
+
+.drawer-item-info h6 {
+    font-size: 14px;
+    margin-bottom: 7px;
+}
+
+.drawer-item-info p {
+    color: #c9a45c;
+    margin-bottom: 8px;
+}
+
+.drawer-quantity {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.drawer-quantity button,
+.drawer-remove {
+    background: transparent;
+    color: #c9a45c;
+    border: 1px solid #555;
+    padding: 3px 9px;
+}
+
+.drawer-remove {
+    border: none;
+    font-size: 17px;
+}
+
+.cart-drawer-footer {
+    padding: 22px;
+    border-top: 1px solid #333;
+}
+
+.cart-total-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 17px;
+}
+
+.cart-total-row strong {
+    color: #c9a45c;
+}
+
+.cart-empty {
+    text-align: center;
+    padding: 65px 10px;
+}
+
+.cart-empty i {
+    font-size: 50px;
+    color: #c9a45c;
+}
+
+.cart-empty h4 {
+    margin-top: 20px;
+    font-family: 'Playfair Display', serif;
+}
+
+.cart-empty p {
+    color: #aaa;
+}
+
+#cartCount {
+    position: absolute;
+    top: -8px;
+    right: -10px;
+    background: #c9a45c;
+    color: #000;
+    border-radius: 50%;
+    min-width: 19px;
+    height: 19px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 11px;
+}
+
+.cart-button {
+    position: relative;
+}
+
+@media (max-width: 480px) {
+    .cart-drawer {
+        width: 100%;
+    }
+}
+.brand-text {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    line-height: 1;
+}
+
+.brand-text span {
+    display: block;
+    margin: 0;
+    padding: 0;
+}
+
+.brand-text small {
+    display: block;
+    margin: 0;
+    padding: 0;
+    font-size: 10px;
+    letter-spacing: 1px;
+    line-height: 1;
+}
+.navbar-brand .brand-text span {
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.navbar-brand .brand-text small {
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    line-height: 1.2;
+}
+.footer-brand .social-links {
+    justify-content: flex-start;
+    margin: 20px 0;
+}
+
+.footer-brand .social-links a {
+    color: var(--gold);
+    font-size: 19px;
+}
+
+.footer-brand .social-links a:hover {
+    color: var(--gold-light);
+}
+
+/* ALBERTO LUXURY FOOTER */
+
+footer {
+    padding: 55px 0 25px;
+    background: #080808;
+    text-align: left;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1.5fr 1.5fr 1.3fr;
+    gap: 45px;
+    padding-bottom: 45px;
+}
+
+.footer-logo {
+    color: var(--gold);
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    font-weight: 600;
+    letter-spacing: 3px;
+}
+
+.footer-logo span {
+    color: var(--gold);
+}
+
+.footer-brand p {
+    color: #999;
+    font-size: 12px;
+    line-height: 1.8;
+    margin-top: 18px;
+    max-width: 310px;
+}
+
+.footer-brand .social-links {
+    justify-content: flex-start;
+    margin: 20px 0;
+}
+
+.footer-brand .social-links a {
+    color: var(--gold);
+    font-size: 19px;
+}
+
+.footer-column h6 {
+    color: #fff;
+    font-family: 'Playfair Display', serif;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.footer-column a {
+    display: block;
+    color: #aaa;
+    font-size: 12px;
+    margin-bottom: 11px;
+    transition: .3s;
+}
+
+.footer-column a:hover {
+    color: var(--gold);
+    padding-left: 4px;
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(201,164,92,.2);
+    padding-top: 22px;
+    color: #777;
+    font-size: 11px;
+}
+
+@media (max-width: 991px) {
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 35px;
+    }
+}
+
+@media (max-width: 576px) {
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px 20px;
     }
 
-    .section-heading {
-      font-size: clamp(1.85rem, 3vw, 2.6rem);
-      color: var(--burgundy-deep);
-      margin-bottom: 8px;
-    }
-    .brass-rule {
-      width: 62px;
-      height: 2.5px;
-      background: linear-gradient(90deg, var(--gold), var(--gold-bright));
-      border-radius: 2px;
-      margin-bottom: 22px;
+    .footer-brand {
+        grid-column: 1 / -1;
     }
 
-    /* Category Filter Bar */
-    .filter-tab {
-      background: var(--surface);
-      border: 1px solid var(--hairline);
-      color: var(--ink-body);
-      border-radius: 7px;
-      padding: 8px 15px;
-      font-size: 0.85rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
+    .footer-brand p {
+        max-width: 100%;
     }
-    .filter-tab .tab-count {
-      font-size: 0.72rem;
-      background: var(--burgundy-soft);
-      color: var(--burgundy-deep);
-      padding: 1px 7px;
-      border-radius: 999px;
-      font-weight: 700;
-    }
-    .filter-tab:hover {
-      border-color: var(--gold);
-      color: var(--burgundy-deep);
-    }
-    .filter-tab.active {
-      background-color: var(--burgundy-deep);
-      color: #fdfaf3;
-      border-color: var(--burgundy-deep);
-    }
-    .filter-tab.active .tab-count {
-      background: rgba(221, 182, 93, 0.28);
-      color: #fae5b2;
-    }
-
-    /* Real Watch Product Photography Frame */
-    .watch-photo-box {
-      background: var(--surface-warm);
-      border: 1px solid var(--hairline);
-      border-radius: 9px;
-      overflow: hidden;
-      aspect-ratio: 4 / 3;
-      margin-bottom: 14px;
-      position: relative;
-    }
-    .watch-photo-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.38s ease;
-    }
-    .boutique-card:hover .watch-photo-box img {
-      transform: scale(1.05);
-    }
-    .watch-photo-box.photo-contain {
-      background: #ffffff;
-      padding: 10px;
-    }
-    .watch-photo-box.photo-contain img {
-      object-fit: contain;
-    }
-
-    .category-label {
-      display: inline-block;
-      font-size: 0.7rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      color: var(--burgundy-deep);
-      background: var(--gold-tint);
-      border: 1px solid rgba(181, 137, 50, 0.32);
-      padding: 3px 9px;
-      border-radius: 4px;
-    }
-    .price-figure {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 1.48rem;
-      font-weight: 700;
-      color: var(--burgundy-deep);
-    }
-
-    /* Editorial Feature Image Banner */
-    .editorial-photo-banner {
-      border-radius: 12px;
-      overflow: hidden;
-      border: 1px solid var(--hairline);
-      height: 100%;
-      min-height: 260px;
-      background: var(--burgundy-deep);
-    }
-    .editorial-photo-banner img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    /* Clean Price List Table */
-    .table-boutique {
-      margin-bottom: 0;
-      border-color: var(--hairline);
-    }
-    .table-boutique thead th {
-      background-color: var(--burgundy-deep);
-      color: #fdfaf3;
-      font-size: 0.78rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      padding: 13px 14px;
-      border: none;
-    }
-    .table-boutique tbody td {
-      padding: 12px 14px;
-      vertical-align: middle;
-      font-size: 0.89rem;
-      color: var(--ink-body);
-      border-color: var(--hairline);
-    }
-    .table-boutique tbody tr:hover td {
-      background-color: var(--gold-tint);
-    }
-
-    /* Form Inputs */
-    .form-control-boutique, .form-select-boutique {
-      background-color: #ffffff;
-      border: 1px solid #d4c8b4;
-      color: var(--ink-dark);
-      border-radius: 7px;
-      padding: 10px 13px;
-      font-size: 0.9rem;
-    }
-    .form-control-boutique:focus, .form-select-boutique:focus {
-      border-color: var(--gold);
-      box-shadow: 0 0 0 0.18rem rgba(181, 137, 50, 0.22);
-    }
-
-    /* Service Estimator Output Box */
-    .estimator-result {
-      background: linear-gradient(135deg, var(--burgundy-deep), var(--burgundy-mid));
-      color: #fdfaf3;
-      border-radius: 10px;
-      padding: 18px 20px;
-      border-left: 4px solid var(--gold-bright);
-    }
-
-    /* Modal Styling */
-    .modal-boutique .modal-content {
-      background: var(--surface);
-      border: 1px solid var(--hairline);
-      border-top: 4px solid var(--gold);
-      border-radius: 14px;
-      color: var(--ink-body);
-    }
-    .spec-line {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 8px 0;
-      border-bottom: 1px solid var(--hairline);
-      font-size: 0.88rem;
-    }
-    .spec-line span:first-child { color: var(--ink-muted); }
-    .spec-line span:last-child { color: var(--ink-dark); font-weight: 600; text-align: right; }
-
-    /* Accordion */
-    .accordion-boutique .accordion-item {
-      border: 1px solid var(--hairline);
-      border-radius: 9px !important;
-      margin-bottom: 10px;
-      overflow: hidden;
-      background: var(--surface);
-    }
-    .accordion-boutique .accordion-button {
-      font-weight: 600;
-      font-size: 0.93rem;
-      color: var(--burgundy-deep);
-      background: var(--surface);
-      box-shadow: none !important;
-    }
-    .accordion-boutique .accordion-button:not(.collapsed) {
-      background: var(--gold-tint);
-      color: var(--burgundy-deep);
-    }
-
-    /* Floating Watch Compare Tray */
-    .compare-tray {
-      position: fixed;
-      bottom: 52px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 1035;
-      background: var(--burgundy-deep);
-      color: #fdfaf3;
-      border: 1.5px solid var(--gold-bright);
-      border-radius: 999px;
-      padding: 8px 18px;
-      box-shadow: 0 12px 30px rgba(30, 8, 15, 0.36);
-      display: none;
-      align-items: center;
-      gap: 14px;
-      font-size: 0.84rem;
-    }
-
-    /* Back to Top Button */
-    .back-to-top {
-      position: fixed;
-      bottom: 56px;
-      right: 20px;
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      background: var(--burgundy-deep);
-      color: var(--gold-bright);
-      border: 1.5px solid var(--gold);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.1rem;
-      cursor: pointer;
-      z-index: 1034;
-      box-shadow: 0 8px 18px rgba(44, 14, 23, 0.28);
-      transition: transform 0.2s ease, background-color 0.2s ease;
-    }
-    .back-to-top:hover {
-      background: var(--gold);
-      color: #ffffff;
-      transform: translateY(-2px);
-    }
-
-    /* Footer */
-    .site-footer {
-      background: linear-gradient(90deg, #1e080f 0%, var(--burgundy-deep) 100%);
-      color: #d9cfc4;
-      padding: 36px 0 32px;
-      border-top: 2px solid var(--gold);
-      font-size: 0.86rem;
-    }
-    .footer-link {
-      color: var(--ink-body);
-      text-decoration: none;
-      transition: color 0.2s ease;
-      cursor: pointer;
-    }
-    .footer-link:hover { color: var(--gold); }
-
-    /* Continuous Bottom Scrolling Ticker */
-    .bottom-ticker {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      height: 42px;
-      background-color: #18060c;
-      border-top: 2px solid var(--gold);
-      z-index: 1040;
-      display: flex;
-      align-items: center;
-      overflow: hidden;
-    }
-    .ticker-badge {
-      background: linear-gradient(135deg, var(--gold), #977024);
-      color: #ffffff;
-      font-weight: 700;
-      font-size: 0.7rem;
-      text-transform: uppercase;
-      letter-spacing: 1.4px;
-      padding: 0 16px;
-      height: 100%;
-      display: flex;
-      align-items: center;
-      white-space: nowrap;
-      z-index: 2;
-    }
-    .ticker-track {
-      flex: 1;
-      overflow: hidden;
-      white-space: nowrap;
-    }
-    .ticker-content {
-      display: inline-block;
-      padding-left: 100%;
-      font-size: 0.83rem;
-      color: #f4ebd8;
-      letter-spacing: 0.3px;
-      animation: tickerRun 28s linear infinite;
-    }
-    .bottom-ticker:hover .ticker-content { animation-play-state: paused; }
-    @keyframes tickerRun {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-100%); }
-    }
-
-    @media (max-width: 991px) {
-      .hero-copy-pad { padding: 30px 24px; }
-      .hero-photo-wrap { min-height: 290px; }
-      .custom-dropdown-menu { position: static; box-shadow: none; margin-top: 4px; }
-    }
-  </style>
+}
+</style>
 </head>
 <body>
+<div class="announcement">Complimentary shipping on orders above $500</div>
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+<div class="container">
+<a class="navbar-brand" href="#home">
+<img alt="Alberto Logo" class="brand-logo" src="https://i.ibb.co/YBVPG78Z/main.png"/>
+<div class="brand-text">
+<span>ALBERTO.</span>
+<small>WATCH COMPANY</small>
+</div>
+</a>
+<button class="navbar-toggler" data-bs-target="#mainNavbar" data-bs-toggle="collapse" type="button">
+<span class="navbar-toggler-icon"></span>
+</button>
+<div class="collapse navbar-collapse" id="mainNavbar">
+<ul class="navbar-nav mx-auto">
+<li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+<li class="nav-item"><a class="nav-link" href="#products">Products</a></li>
+<li class="nav-item"><a class="nav-link" href="#technology">Technology</a></li>
+<li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
+<li class="nav-item"><a class="nav-link" href="#stores">Store Locator</a></li>
+<li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+<li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+</ul>
+<div class="nav-actions">
+<span class="visitor-count"><i class="bi bi-eye"></i> <span id="visitorCount">0</span></span>
+<a class="cart-button" href="#" id="cartToggle">
+<i class="bi bi-bag"></i>
+<span id="cartCount">0</span>
+</a></div>
+</div>
+</div>
+</nav>
 
-  <!-- Top Header with Unique Octagonal Horology Logo + Wishlist + Top-Right Visitor Counter -->
-  <header class="top-header">
-    <nav class="navbar navbar-expand-xl navbar-dark py-2">
-      <div class="container">
-        <!-- Unique Bespoke Octagonal Bezel & Compass-Star Horological Logo -->
-        <a class="brand-lockup" data-nav="home">
-          <svg class="brand-logo-svg" width="48" height="48" viewBox="0 0 72 72" aria-label="Alberto Watch Company Octagonal Crest Logo">
-            <defs>
-              <linearGradient id="albertoGold" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#f8e5b0" />
-                <stop offset="50%" stop-color="#ddb65d" />
-                <stop offset="100%" stop-color="#9e7422" />
-              </linearGradient>
-              <radialGradient id="burgundyDial" cx="50%" cy="42%" r="58%">
-                <stop offset="0%" stop-color="#5a1e30" />
-                <stop offset="100%" stop-color="#220911" />
-              </radialGradient>
-            </defs>
-            <!-- Winding Crown -->
-            <rect x="31" y="2" width="10" height="5" rx="1.5" fill="url(#albertoGold)" />
-            <!-- Octagonal Watch Bezel -->
-            <polygon points="24,8 48,8 64,24 64,48 48,64 24,64 8,48 8,24" fill="url(#burgundyDial)" stroke="url(#albertoGold)" stroke-width="2.6" />
-            <!-- Inner Minute Track Ring -->
-            <circle cx="36" cy="36" r="22" fill="none" stroke="rgba(221,182,93,0.48)" stroke-width="1" stroke-dasharray="2 3.7" />
-            <!-- 12 O'Clock Horology Compass Star -->
-            <polygon points="36,12 37.5,15.5 41,16.5 37.5,17.5 36,21 34.5,17.5 31,16.5 34.5,15.5" fill="url(#albertoGold)" />
-            <!-- Architectural 'A' Monogram with Watch-Hand Crossbar -->
-            <path d="M24 50 L36 22 L48 50" fill="none" stroke="#fdfaf3" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
-            <line x1="27" y1="42" x2="45" y2="38" stroke="url(#albertoGold)" stroke-width="2.2" stroke-linecap="round" />
-            <circle cx="36" cy="40" r="2.6" fill="#ddb65d" stroke="#220911" stroke-width="1" />
-          </svg>
-          <div>
-            <span class="brand-title">ALBERTO</span>
-            <span class="brand-sub">Watch Company • Est. 1984</span>
-          </div>
-        </a>
+<div id="home" class="page-section">
+<section class="hero">
+<div class="hero-overlay"></div>
+<div class="container hero-content">
+<div class="hero-text">
+<span class="eyebrow">THE ART OF TIME</span>
+<h1>Time is the<br/>Ultimate <span>Luxury.</span></h1>
+<p>Discover exceptional timepieces crafted for those who appreciate precision, elegance and timeless design.</p>
+<div class="hero-buttons">
+<a class="btn btn-gold" href="#products">Explore Collection</a>
+<a class="btn btn-outline-light" href="#about">Our Story</a>
+</div>
+</div>
+<div class="hero-caption">EST. 1985 | EXCELLENCE IN EVERY SECOND</div>
+</div>
+</section>
+<section class="highlights">
+<div class="container">
+<div class="row text-center g-4">
+<div class="col-6 col-lg-3"><i class="bi bi-gem"></i><h6>Premium Quality</h6><p>Exceptional craftsmanship</p></div>
+<div class="col-6 col-lg-3"><i class="bi bi-shield-check"></i><h6>Authentic Watches</h6><p>Genuine timepieces</p></div>
+<div class="col-6 col-lg-3"><i class="bi bi-award"></i><h6>Expert Service</h6><p>Professional watch care</p></div>
+<div class="col-6 col-lg-3"><i class="bi bi-truck"></i><h6>Secure Delivery</h6><p>Reliable shipping</p></div>
+</div>
+</div>
+</section>
+<section class="section-padding">
+<div class="container">
+<div class="section-heading text-center">
+<span class="eyebrow">OUR COLLECTION</span>
+<h2>Timepieces of <span>Distinction</span></h2>
+<p>Explore exceptional watches selected for their design and craftsmanship.</p>
+</div>
+<div class="row g-4" id="featuredProducts"></div>
+<div class="text-center mt-5"><a class="btn btn-gold" href="#products">View All Collections</a></div>
+</div>
+</section>
+<section class="home-feature">
+<div class="container">
+<div class="row align-items-center g-5">
+<div class="col-lg-6"><img alt="Luxury watch" class="feature-image" src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=1000"/></div>
+<div class="col-lg-6">
+<span class="eyebrow">CRAFTED WITH PRECISION</span>
+<h2>Every Second Has <span>Meaning.</span></h2>
+<p>Discover the balance of traditional craftsmanship and modern watchmaking. Our collections bring together timeless design and exceptional attention to detail.</p>
+<a class="btn btn-gold" href="#technology">Discover Our Technology</a>
+</div>
+</div>
+</div>
+</section>
+<section class="home-banner">
+<div class="container text-center">
+<span class="eyebrow">ALBERTO WATCH COMPANY</span>
+<h2>A Legacy of <span>Elegance.</span></h2>
+<p>Find a timepiece that reflects your individuality.</p>
+<a class="btn btn-gold" href="#products">Explore Watches</a>
+</div>
+</section>
+</div>
 
-        <!-- Top-Right Saved Pieces + Visitor Counter (Resets to 1 on Reload) Beside Mini Crest -->
-        <div class="d-flex align-items-center gap-2 order-xl-3">
-          <button type="button" class="wishlist-nav-btn" id="openWishlistBtn" title="View Saved Pieces">
-            <span>♥</span><span>Saved (<span id="wishlistCountBadge">0</span>)</span>
-          </button>
-          <div class="visitor-pill" title="Live Page Visitor Count">
-            <svg width="21" height="21" viewBox="0 0 48 48" aria-hidden="true">
-              <polygon points="16,4 32,4 44,16 44,32 32,44 16,44 4,32 4,16" fill="#2c0e17" stroke="#ddb65d" stroke-width="2.4" />
-              <path d="M16 33 L24 14 L32 33" fill="none" stroke="#fdfaf3" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
-              <line x1="18" y1="27" x2="30" y2="25" stroke="#ddb65d" stroke-width="2" stroke-linecap="round" />
-            </svg>
-            <span>Visitors: <strong id="visitorCountDisplay">1</strong></span>
-          </div>
-          <button class="navbar-toggler border-secondary" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-          </button>
+
+<div id="products" class="page-section">
+<section class="page-banner">
+<div class="container">
+<span class="eyebrow">DISCOVER ALBERTO</span>
+<h1>Our <span>Collections</span></h1>
+<p>Exceptional timepieces for every style and occasion.</p>
+</div>
+</section>
+<section class="section-padding">
+<div class="container">
+<div class="section-heading text-center">
+<span class="eyebrow">FIND YOUR TIMEPIECE</span>
+<h2>Explore Our <span>Watches</span></h2>
+<p>Browse our selection of luxury, vintage, classic and smart watches.</p>
+</div>
+<div class="category-filters">
+<button class="filter-btn active" data-category="All">All Watches</button>
+<button class="filter-btn" data-category="Luxury">Luxury</button>
+<button class="filter-btn" data-category="Vintage">Vintage</button>
+<button class="filter-btn" data-category="Smart">Smart Watches</button>
+<button class="filter-btn" data-category="Classic">Classic</button>
+</div>
+<div class="row g-4" id="productContainer"></div>
+</div>
+</section>
+<section class="section-padding price-section">
+<div class="container">
+<div class="section-heading text-center">
+<span class="eyebrow">COLLECTION GUIDE</span>
+<h2>Watch <span>Price List</span></h2>
+<p>Explore the listed prices of our featured timepieces.</p>
+</div>
+<div class="table-responsive price-table">
+<table class="table">
+<thead><tr><th>Watch</th><th>Category</th><th>Movement</th><th>Price</th></tr></thead>
+<tbody id="priceTableBody"></tbody>
+</table>
+</div>
+<p class="small text-center muted mt-3">Prices are demonstration prices for this project.</p>
+</div>
+</section>
+<div class="modal fade" id="productModal" tabindex="-1">
+<div class="modal-dialog modal-dialog-centered modal-lg">
+<div class="modal-content product-modal">
+<div class="modal-header border-0">
+<h5 class="modal-title">Watch Details</h5>
+<button class="btn-close btn-close-white" data-bs-dismiss="modal" type="button"></button>
+</div>
+<div class="modal-body" id="productModalBody"></div>
+</div>
+</div>
+</div>
+<div class="modal fade" id="cartModal" tabindex="-1">
+<div class="modal-dialog modal-dialog-centered">
+<div class="modal-content product-modal">
+<div class="modal-header border-0">
+<h5 class="modal-title">Your Shopping Bag</h5>
+<button class="btn-close btn-close-white" data-bs-dismiss="modal" type="button"></button>
+</div>
+<div class="modal-body">
+<div id="cartItems"></div>
+<hr/>
+<div class="d-flex justify-content-between"><h5>Total</h5><h5 id="cartTotal">$0</h5></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+
+<div id="technology" class="page-section">
+<section class="page-banner">
+<div class="container">
+<span class="eyebrow">INNOVATION &amp; PRECISION</span>
+<h1>Watchmaking <span>Technology</span></h1>
+<p>Where engineering meets timeless craftsmanship.</p>
+</div>
+</section>
+<section class="section-padding">
+<div class="container">
+<div class="row align-items-center g-5">
+<div class="col-lg-6"><img alt="Watch movement" class="feature-image" src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=1000"/></div>
+<div class="col-lg-6">
+<span class="eyebrow">THE SCIENCE OF TIME</span>
+<h2>Precision Behind <span>Every Second.</span></h2>
+<p class="muted">Modern watchmaking combines careful engineering, detailed design and reliable components. Every movement has a purpose: keeping time with consistency and style.</p>
+</div>
+</div>
+</div>
+</section>
+<section class="technology-section">
+<div class="container">
+<div class="section-heading text-center">
+<span class="eyebrow">OUR EXPERTISE</span>
+<h2>Technology That <span>Matters</span></h2>
+</div>
+<div class="row g-4">
+<div class="col-md-6 col-lg-4"><div class="info-card"><i class="bi bi-gear-wide-connected"></i><h4>Automatic Movement</h4><p>Mechanical movements designed to operate through the motion of the wearer's wrist.</p></div></div>
+<div class="col-md-6 col-lg-4"><div class="info-card"><i class="bi bi-clock-history"></i><h4>Quartz Movement</h4><p>Battery-powered timekeeping technology known for its accuracy and convenience.</p></div></div>
+<div class="col-md-6 col-lg-4"><div class="info-card"><i class="bi bi-watch"></i><h4>Digital Technology</h4><p>Modern displays and practical functions designed for connected lifestyles.</p></div></div>
+<div class="col-md-6 col-lg-4"><div class="info-card"><i class="bi bi-droplet"></i><h4>Water Resistance</h4><p>Selected watches feature water-resistance ratings suited to their intended use.</p></div></div>
+<div class="col-md-6 col-lg-4"><div class="info-card"><i class="bi bi-gem"></i><h4>Premium Materials</h4><p>Carefully selected materials bring durability, comfort and distinctive style.</p></div></div>
+<div class="col-md-6 col-lg-4"><div class="info-card"><i class="bi bi-tools"></i><h4>Expert Maintenance</h4><p>Professional servicing helps preserve the performance and appearance of timepieces.</p></div></div>
+</div>
+</div>
+</section>
+</div>
+
+
+<div id="gallery" class="page-section">
+<section class="page-banner">
+<div class="container">
+<span class="eyebrow">VISUAL EXPERIENCE</span>
+<h1>Our <span>Gallery</span></h1>
+<p>A closer look at timeless design and craftsmanship.</p>
+</div>
+</section>
+<section class="section-padding">
+<div class="container">
+<div class="section-heading text-center">
+<span class="eyebrow">THE ALBERTO COLLECTION</span>
+<h2>Elegance in <span>Every Detail</span></h2>
+<p>Explore our visual collection of exceptional timepieces.</p>
+</div>
+<div class="row g-4" id="galleryContainer">
+<div class="col-md-6 col-lg-4"><div class="gallery-item"><img alt="Classic watch" src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=900"/></div></div>
+<div class="col-md-6 col-lg-4"><div class="gallery-item"><img alt="Luxury watch" src="https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=900"/></div></div>
+<div class="col-md-6 col-lg-4"><div class="gallery-item"><img alt="Modern watch" src="https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?w=900"/></div></div>
+<div class="col-md-6 col-lg-4"><div class="gallery-item"><img alt="Premium watch" src="https://images.unsplash.com/photo-1539874754764-5a96559165b0?w=900"/></div></div>
+<div class="col-md-6 col-lg-4"><div class="gallery-item"><img alt="Gold watch" src="https://images.unsplash.com/photo-1547996160-81dfa63595aa?w=900"/></div></div>
+<div class="col-md-6 col-lg-4"><div class="gallery-item"><img alt="Vintage watch" src="https://images.unsplash.com/photo-1434056886845-dac89ffe9b56?w=900"/></div></div>
+</div>
+</div>
+</section>
+<div class="modal fade" id="galleryModal" tabindex="-1">
+<div class="modal-dialog modal-dialog-centered modal-lg">
+<div class="modal-content bg-dark">
+<div class="modal-header border-0"><button class="btn-close btn-close-white ms-auto" data-bs-dismiss="modal" type="button"></button></div>
+<div class="modal-body"><img alt="Gallery preview" class="img-fluid w-100" id="galleryPreview" src=""/></div>
+</div>
+</div>
+</div>
+</div>
+
+
+<div id="stores" class="page-section">
+<section class="page-banner">
+<div class="container">
+<span class="eyebrow">VISIT ALBERTO</span>
+<h1>Find Our <span>Store</span></h1>
+<p>Discover our services and plan your visit.</p>
+</div>
+</section>
+<section class="section-padding">
+<div class="container">
+<div class="row justify-content-center">
+<div class="col-lg-8">
+<div class="store-card text-center">
+<i class="bi bi-geo-alt-fill"></i>
+<h2>Alberto Watch Company</h2>
+<p>Luxury Watch Boutique</p>
+<div class="store-details">
+<p><i class="bi bi-geo-alt"></i> Karachi, Pakistan</p>
+<p><i class="bi bi-clock"></i> Monday – Saturday | 10:00 AM – 8:00 PM</p>
+<p><i class="bi bi-telephone"></i> +92-3042489879</p>
+<p><i class="bi bi-envelope"></i>albertoluxuries@gmail.com</p>
+</div>
+<iframe allowfullscreen="" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3789.255620408989!2d-67.16389272576934!3d18.24409977756272!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8c02b1d0a1e25f01%3A0x1c8fe2616b87a58a!2sAlberto%20%26%20Co!5e0!3m2!1sen!2s!4v1795875661607!5m2!1sen!2s" style="border:0;" width="600"></iframe>
+<a class="btn btn-gold mt-3" href="https://www.google.com/maps/search/?api=1&amp;query=watch+stores+Karachi+Pakistan" rel="noopener" target="_blank">Get Directions</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="technology-section">
+<div class="container text-center">
+<span class="eyebrow">PERSONAL SERVICE</span>
+<h2>Visit Us for <span>Expert Care</span></h2>
+<p>Our watch services include repairs, appraisals, maintenance and product assistance.</p>
+<a class="btn btn-gold mt-3" href="#contact">Contact Our Team</a>
+</div>
+</section>
+</div>
+
+
+<div id="about" class="page-section">
+<section class="page-banner">
+<div class="container">
+<span class="eyebrow">OUR STORY</span>
+<h1>About <span>Alberto</span></h1>
+<p>Passion for watches. Dedication to excellence.</p>
+</div>
+</section>
+<section class="section-padding">
+<div class="container">
+<div class="row align-items-center g-5">
+<div class="col-lg-6">
+<span class="eyebrow">OUR HERITAGE</span>
+<h2>More Than a Watch.<br/><span>A Legacy.</span></h2>
+<p class="muted">Alberto Watch Company is a full-service watch repair, appraisal and retail destination. We believe that a watch is more than an instrument for measuring time; it is a statement of personality, craftsmanship and individuality.</p>
+<p class="muted">Our collection brings together classic elegance, modern technology and exceptional attention to detail. From timeless designs to contemporary timepieces, we aim to offer something for every watch enthusiast.</p>
+<a class="btn btn-gold mt-3" href="#products">Explore Our Collection</a>
+</div>
+<div class="col-lg-6"><img alt="Alberto luxury watch collection" class="feature-image" src="https://images.unsplash.com/photo-1539874754764-5a96559165b0?w=1000"/></div>
+</div>
+</div>
+</section>
+<section class="technology-section">
+<div class="container">
+<div class="section-heading text-center">
+<span class="eyebrow">WHAT WE STAND FOR</span>
+<h2>Our <span>Values</span></h2>
+</div>
+<div class="row g-4">
+<div class="col-md-4"><div class="info-card"><i class="bi bi-gem"></i><h4>Quality</h4><p>We value fine materials, thoughtful design and dependable craftsmanship.</p></div></div>
+<div class="col-md-4"><div class="info-card"><i class="bi bi-heart"></i><h4>Passion</h4><p>Our appreciation for timepieces inspires our collection and services.</p></div></div>
+<div class="col-md-4"><div class="info-card"><i class="bi bi-people"></i><h4>Service</h4><p>We aim to make every customer experience helpful and welcoming.</p></div></div>
+</div>
+</div>
+</section>
+</div>
+
+
+<div id="contact" class="page-section">
+<section class="page-banner">
+<div class="container">
+<span class="eyebrow">WE ARE HERE TO HELP</span>
+<h1>Contact <span>Us</span></h1>
+<p>We would be delighted to hear from you.</p>
+</div>
+</section>
+<section class="section-padding">
+<div class="container">
+<div class="section-heading text-center">
+<span class="eyebrow">GET IN TOUCH</span>
+<h2>Let's <span>Connect</span></h2>
+<p>For product enquiries, repairs, appraisals and general assistance.</p>
+</div>
+<div class="row g-5">
+<div class="col-lg-5">
+<div class="contact-info">
+<div>
+<i class="bi bi-envelope"></i>
+<h5>Email</h5>
+<p>albertoluxuries@gmail.com</p>
+</div>
+<div>
+<i class="bi bi-telephone"></i>
+<h5>Phone</h5>
+<p>+92-3042489879</p>
+</div>
+<div>
+<i class="bi bi-geo-alt"></i>
+<h5>Address</h5>
+<p>Karachi, Pakistan</p>
+</div>
+<div>
+<i class="bi bi-clock"></i>
+<h5>Business Hours</h5>
+<p>Monday – Saturday, 10 AM – 8 PM</p>
+</div>
+<a class="social-contact" href="https://www.instagram.com/alberto_watch/" rel="noopener noreferrer" target="_blank">
+<i class="bi bi-instagram"></i>
+<div>
+<h5>Instagram</h5>
+<p>@alberto_watch</p>
+</div>
+<i class="bi bi-arrow-up-right instagram-arrow"></i>
+</a>
+</div>
+</div>
+<div class="col-lg-7">
+<form class="contact-form" id="contactForm">
+<div class="row">
+<div class="col-md-6 mb-3">
+<input class="form-control" id="contactName" placeholder="Your Name" required="" type="text"/>
+</div>
+<div class="col-md-6 mb-3">
+<input class="form-control" id="contactEmail" placeholder="Your Email" required="" type="email"/>
+</div>
+</div>
+<input class="form-control mb-3" id="contactSubject" placeholder="Subject" required="" type="text"/>
+<textarea class="form-control mb-3" id="contactMessage" placeholder="Your Message" required="" rows="6"></textarea>
+<button class="btn btn-gold w-100" type="submit">
+Send Message <i class="bi bi-send"></i>
+</button>
+<p class="mt-3" id="formMessage"></p>
+</form>
+</div>
+</div>
+</div>
+</section>
+<section class="technology-section text-center">
+<div class="container">
+<span class="eyebrow">ALBERTO SUPPORT</span>
+<h2>We Are Ready to <span>Assist You.</span></h2>
+<p>Our team is available to help with your watch-related questions.</p>
+</div>
+</section>
+</div>
+
+<footer>
+<div class="container">
+<div class="footer-grid">
+<div class="footer-brand">
+<a class="footer-logo" href="#home">ALBERTO<span>.</span></a>
+<p>Timeless Craftsmanship. Exceptional Timepieces.</p>
+<div class="social-links">
+<a aria-label="Instagram" href="#"><i class="bi bi-instagram"></i></a>
+<a aria-label="Facebook" href="#"><i class="bi bi-facebook"></i></a>
+<a aria-label="Pinterest" href="#"><i class="bi bi-pinterest"></i></a>
+</div>
+</div>
+<div class="footer-column">
+<h6>COLLECTIONS</h6>
+<a href="#products">All Products</a>
+<a href="#products">Luxury Watches</a>
+<a href="#products">Classic Watches</a>
+<a href="#products">New Arrivals</a>
+</div>
+<div class="footer-column">
+<h6>CATEGORIES</h6>
+<a href="#products">Men's Watches</a>
+<a href="#products">Women's Watches</a>
+<a href="#products">Premium Watches</a>
+<a href="#technology">Watch Technology</a>
+</div>
+<div class="footer-column">
+<h6>CONCIERGE</h6>
+<a href="#contact">Contact Us</a>
+<a href="#stores">Store Locator</a>
+<a href="#about">About Us</a>
+<a href="#gallery">Gallery</a>
+</div>
+</div>
+<div class="footer-bottom">
+            © <span id="year"></span> Alberto Watch Company.
+            All Rights Reserved.
         </div>
-
-        <!-- SPA Navigation Menu -->
-        <div class="collapse navbar-collapse justify-content-center order-xl-2" id="mainNav">
-          <ul class="navbar-nav align-items-xl-center gap-xl-1 mt-2 mt-xl-0">
-            <li class="nav-item"><a class="nav-link active" data-nav="home">Home</a></li>
-            <li class="nav-item products-dropdown-wrap" id="productsDropdownItem">
-              <a class="nav-link" data-nav="products" data-category="All">Products ▾</a>
-              <div class="custom-dropdown-menu" id="productsDropdownMenu">
-                <a data-nav="products" data-category="All"><span>All Timepieces</span><span class="small text-muted">22</span></a>
-                <a data-nav="products" data-category="Luxury"><span>Luxury Watches</span><span class="small text-muted">8</span></a>
-                <a data-nav="products" data-category="Vintage"><span>Vintage Classics</span><span class="small text-muted">6</span></a>
-                <a data-nav="products" data-category="Smart Watches"><span>Smart Watches</span><span class="small text-muted">5</span></a>
-                <a data-nav="products" data-category="Clocks"><span>Mantel &amp; Desk Clocks</span><span class="small text-muted">3</span></a>
-                <hr class="my-1 opacity-25" />
-                <a data-nav="pricelist"><span>Complete Price List</span><span>→</span></a>
-              </div>
-            </li>
-            <li class="nav-item"><a class="nav-link" data-nav="pricelist">Price List</a></li>
-            <li class="nav-item"><a class="nav-link" data-nav="technology">Technology</a></li>
-            <li class="nav-item"><a class="nav-link" data-nav="gallery">Gallery</a></li>
-            <li class="nav-item"><a class="nav-link" data-nav="stores">Store Locator</a></li>
-            <li class="nav-item"><a class="nav-link" data-nav="support">Support</a></li>
-            <li class="nav-item"><a class="nav-link" data-nav="about">About Us</a></li>
-            <li class="nav-item"><a class="nav-link" data-nav="contact">Contact Us</a></li>
-            <li class="nav-item"><a class="nav-link" data-nav="sitemap">Site Map</a></li>
-          </ul>
-        </div>
-      </div>
-    </nav>
-  </header>
-
-  <!-- MAIN SINGLE-PAGE APPLICATION CONTAINER -->
-  <main class="container">
-
-    <!-- ==================== 1. HOME ==================== -->
-    <section id="section-home" class="spa-section active-section">
-
-      <!-- Live World Horology Timezone Strip -->
-      <div class="world-clock-strip">
-        <div class="row align-items-center g-2 text-center text-md-start">
-          <div class="col-md-3">
-            <span class="clock-city">Horological Capitals</span>
-            <div class="small text-light opacity-75">Live Boutique Timekeeping</div>
-          </div>
-          <div class="col-4 col-md-3">
-            <span class="clock-city">Geneva • CET</span>
-            <span class="clock-readout" id="clockGeneva">--:--:--</span>
-          </div>
-          <div class="col-4 col-md-3">
-            <span class="clock-city">New York • Flagship</span>
-            <span class="clock-readout" id="clockNewYork">--:--:--</span>
-          </div>
-          <div class="col-4 col-md-3">
-            <span class="clock-city">Karachi • PKT</span>
-            <span class="clock-readout" id="clockKarachi">--:--:--</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="hero-editorial mb-5">
-        <div class="row g-0 align-items-stretch">
-          <div class="col-lg-7 hero-copy-pad d-flex flex-column justify-content-center">
-            <span class="eyebrow-tag">Fine Retail • Certified Repair • Watch Appraisal</span>
-            <h1 class="hero-title">Honest Watchmaking &amp; Curated Timepieces Since 1984</h1>
-            <p class="short-para mb-4">
-              At Alberto Watch Company, we carry brand-new Rolex, Michael Kors, Citizen Eco-Drive, and Bulova watches alongside restored vintage classics and artisan clocks. Every piece is inspected by our in-house watchmakers before it reaches your wrist.
-            </p>
-            <div class="d-flex flex-wrap gap-3 mb-4">
-              <button class="btn btn-heritage" data-nav="products" data-category="All">Browse All 22 Pieces</button>
-              <button class="btn btn-outline-heritage" data-nav="pricelist">See Full Price List</button>
-            </div>
-            <div class="row g-3 pt-3 border-top" style="border-color: var(--hairline) !important;">
-              <div class="col-4">
-                <div class="editorial-serif fs-2 fw-bold lh-1" style="color: var(--burgundy-deep);">40+ Yrs</div>
-                <div class="small text-muted mt-1">Bench Experience</div>
-              </div>
-              <div class="col-4">
-                <div class="editorial-serif fs-2 fw-bold lh-1" style="color: var(--burgundy-deep);">22 Pieces</div>
-                <div class="small text-muted mt-1">In-Stock Catalog</div>
-              </div>
-              <div class="col-4">
-                <div class="editorial-serif fs-2 fw-bold lh-1" style="color: var(--burgundy-deep);">3 Stores</div>
-                <div class="small text-muted mt-1">Showrooms &amp; Labs</div>
-              </div>
-            </div>
-          </div>
-          <div class="col-lg-5">
-            <div class="hero-photo-wrap">
-              <img
-                src="https://www.jybselected.com/wp-content/uploads/2026/04/watchmaker-repairing-movement-using-loupe-and-tweezers.jpeg"
-                alt="Master watchmaker inspecting a mechanical movement with loupe and tweezers"
-              />
-              <div class="hero-photo-caption">
-                In-House Servicing — Every mechanical and vintage watch is calibrated by hand at our workshop bench.
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Browse By Product Line-Up -->
-      <div class="d-flex justify-content-between align-items-end flex-wrap gap-2 mb-2">
-        <div>
-          <span class="eyebrow-tag mb-1">Collections</span>
-          <h2 class="section-heading mb-0">Shop by Product Line-Up</h2>
-        </div>
-        <a class="footer-link fw-semibold small" data-nav="products" data-category="All">View All 22 Timepieces →</a>
-      </div>
-      <div class="brass-rule"></div>
-
-      <div class="row g-4">
-        <div class="col-md-6 col-xl-3">
-          <div class="boutique-card d-flex flex-column">
-            <div class="watch-photo-box">
-              <img src="https://happyjewelers.com/cdn/shop/articles/Screenshot_2026-03-31_at_9.32.30_AM.png?v=1785504648" alt="Luxury Rolex Cosmograph Daytona wristwatch" onerror="this.onerror=null;this.src='https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS0-6E8FPu-vkdZgeSYrXxE1fxUWnZCDJjhXvllQcneVUUp9daLW6EIXJA-&s=10';" />
-            </div>
-            <span class="category-label mb-2 align-self-start">Luxury • 8 Pieces</span>
-            <h4 class="mb-2">Luxury Watches</h4>
-            <p class="small text-muted mb-3 flex-grow-1">Certified Swiss chronometers and gold dress editions from Rolex, Bulova, Citizen Eco-Drive, and Michael Kors.</p>
-            <button class="btn btn-sm btn-outline-heritage align-self-start" data-nav="products" data-category="Luxury">Explore Luxury</button>
-          </div>
-        </div>
-        <div class="col-md-6 col-xl-3">
-          <div class="boutique-card d-flex flex-column">
-            <div class="watch-photo-box">
-              <img src="https://www.analogshift.com/cdn/shop/files/AS11851_40993006_BULOVA_14KYGL9--7.jpg?v=1773949821&width=1500" alt="Vintage Bulova gold dress watch on brown leather strap" />
-            </div>
-            <span class="category-label mb-2 align-self-start">Vintage • 6 Pieces</span>
-            <h4 class="mb-2">Vintage Classics</h4>
-            <p class="small text-muted mb-3 flex-grow-1">Authenticated 1960s and 1970s mechanical watches cleaned, oiled, and pressure-checked in our studio.</p>
-            <button class="btn btn-sm btn-outline-heritage align-self-start" data-nav="products" data-category="Vintage">Explore Vintage</button>
-          </div>
-        </div>
-        <div class="col-md-6 col-xl-3">
-          <div class="boutique-card d-flex flex-column">
-            <div class="watch-photo-box">
-              <img src="https://www.hodinky-365.com/fotky/orig/f290/garmin-fenix-8-pro-amoled-47mm-sapphire-titanium-graphite_304700_455570.jpg" alt="Modern titanium smartwatch" />
-            </div>
-            <span class="category-label mb-2 align-self-start">Smart • 5 Pieces</span>
-            <h4 class="mb-2">Smart Watches</h4>
-            <p class="small text-muted mb-3 flex-grow-1">Everyday connected wearables pairing metal cases with health tracking, GPS, and discreet alerts.</p>
-            <button class="btn btn-sm btn-outline-heritage align-self-start" data-nav="products" data-category="Smart Watches">Explore Smart</button>
-          </div>
-        </div>
-        <div class="col-md-6 col-xl-3">
-          <div class="boutique-card d-flex flex-column">
-            <div class="watch-photo-box">
-              <img src="https://www.sellingantiques.co.uk/photosnew/dealer_quietstreetbath/dealer_quietstreetbath_highres_1794681278070-4602558130.jpg" alt="Brass skeleton mechanical desk clock under glass dome" onerror="this.onerror=null;this.src='https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSoHeccCnrtQiDblrNftOp8H_G7JIn3HQwmnQbrm_ANNoaxJaSpYbf21ZM&s=10';" />
-            </div>
-            <span class="category-label mb-2 align-self-start">Clocks • 3 Pieces</span>
-            <h4 class="mb-2">Mantel &amp; Desk Clocks</h4>
-            <p class="small text-muted mb-3 flex-grow-1">Solid wood chime mantelpieces, pendulum wall regulators, and brass skeleton desk clocks.</p>
-            <button class="btn btn-sm btn-outline-heritage align-self-start" data-nav="products" data-category="Clocks">Explore Clocks</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 2. PRODUCTS ==================== -->
-    <section id="section-products" class="spa-section">
-      <div class="d-flex justify-content-between align-items-end flex-wrap gap-3 mb-2">
-        <div>
-          <span class="eyebrow-tag mb-1">Showroom Catalog</span>
-          <h2 class="section-heading mb-1">Watches &amp; Clocks</h2>
-          <p class="short-para mb-0">Filter by line-up or brand, sort by price, bookmark favorites, or select up to 3 pieces to compare side by side.</p>
-        </div>
-        <button class="btn btn-outline-heritage btn-sm" data-nav="pricelist">View Full Price List</button>
-      </div>
-      <div class="brass-rule"></div>
-
-      <!-- Category Tabs -->
-      <div class="d-flex flex-wrap gap-2 mb-3" id="categoryFilterBar">
-        <button class="filter-tab active" data-filter="All">All Timepieces <span class="tab-count">22</span></button>
-        <button class="filter-tab" data-filter="Luxury">Luxury <span class="tab-count">8</span></button>
-        <button class="filter-tab" data-filter="Vintage">Vintage <span class="tab-count">6</span></button>
-        <button class="filter-tab" data-filter="Smart Watches">Smart Watches <span class="tab-count">5</span></button>
-        <button class="filter-tab" data-filter="Clocks">Clocks <span class="tab-count">3</span></button>
-      </div>
-
-      <!-- Search, Brand Filter & Sort Controls -->
-      <div class="boutique-card mb-4 p-3">
-        <div class="row g-3 align-items-center">
-          <div class="col-md-5">
-            <input type="text" id="productSearchInput" class="form-control form-control-boutique" placeholder="Search watch name, brand, or movement..." />
-          </div>
-          <div class="col-md-4">
-            <select id="productBrandSelect" class="form-select form-select-boutique">
-              <option value="All">All Brands</option>
-              <option value="Rolex">Rolex</option>
-              <option value="Bulova">Bulova</option>
-              <option value="Citizen">Citizen</option>
-              <option value="Citizen Eco-Drive">Citizen Eco-Drive</option>
-              <option value="Michael Kors">Michael Kors</option>
-              <option value="Alberto">Alberto</option>
-              <option value="Alberto Heritage">Alberto Heritage</option>
-            </select>
-          </div>
-          <div class="col-md-3">
-            <select id="productSortSelect" class="form-select form-select-boutique">
-              <option value="default">Sort: Featured Order</option>
-              <option value="low">Price: Low to High</option>
-              <option value="high">Price: High to Low</option>
-            </select>
-          </div>
-        </div>
-      </div>
-
-      <div class="row g-4" id="productsGrid"></div>
-    </section>
-
-    <!-- ==================== 3. COMPLETE PRICE LIST ==================== -->
-    <section id="section-pricelist" class="spa-section">
-      <span class="eyebrow-tag mb-1">Transparent Pricing</span>
-      <h2 class="section-heading">Complete Price List</h2>
-      <p class="short-para">Filter by category, search by brand or caliber, or sort prices across our full collection of 22 watches and clocks.</p>
-      <div class="brass-rule"></div>
-
-      <div class="boutique-card mb-4 p-3">
-        <div class="row g-3 align-items-center">
-          <div class="col-md-5">
-            <input type="text" id="priceSearchInput" class="form-control form-control-boutique" placeholder="Search model, brand, or movement..." />
-          </div>
-          <div class="col-md-4">
-            <select id="priceCategorySelect" class="form-select form-select-boutique">
-              <option value="All">All Product Line-Ups (22)</option>
-              <option value="Luxury">Luxury (8)</option>
-              <option value="Vintage">Vintage (6)</option>
-              <option value="Smart Watches">Smart Watches (5)</option>
-              <option value="Clocks">Clocks (3)</option>
-            </select>
-          </div>
-          <div class="col-md-3">
-            <select id="priceSortSelect" class="form-select form-select-boutique">
-              <option value="default">Sort: Catalog Order</option>
-              <option value="low">Price: Low to High</option>
-              <option value="high">Price: High to Low</option>
-            </select>
-          </div>
-        </div>
-      </div>
-
-      <div class="boutique-card p-0 overflow-hidden">
-        <div class="table-responsive">
-          <table class="table table-boutique">
-            <thead>
-              <tr>
-                <th>Ref. ID</th>
-                <th>Model Name</th>
-                <th>Brand</th>
-                <th>Line-Up</th>
-                <th>Movement</th>
-                <th>Price (USD)</th>
-                <th class="text-end">Details</th>
-              </tr>
-            </thead>
-            <tbody id="priceListBody"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 4. TECHNOLOGY ==================== -->
-    <section id="section-technology" class="spa-section">
-      <span class="eyebrow-tag mb-1">Inside the Case</span>
-      <h2 class="section-heading">Watchmaking Technology</h2>
-      <p class="short-para">From hand-assembled Swiss automatic movements to light-powered solar dials, here is the engineering behind the watches we sell and service.</p>
-      <div class="brass-rule"></div>
-
-      <div class="row g-4 mb-4 align-items-stretch">
-        <div class="col-lg-5">
-          <div class="editorial-photo-banner">
-            <img src="https://static.vecteezy.com/system/resources/thumbnails/072/154/856/small_2x/intricate-macro-view-of-a-watch-movement-featuring-a-ruby-jewel-and-precision-gears-photo.jpg" alt="Macro close-up of a mechanical watch movement with ruby jewel bearing and brass gears" />
-          </div>
-        </div>
-        <div class="col-lg-7">
-          <div class="row g-4 h-100">
-            <div class="col-md-6">
-              <div class="boutique-card">
-                <span class="category-label mb-2">Mechanical</span>
-                <h4 class="mb-2">Swiss Automatic Calibres</h4>
-                <p class="small text-muted mb-0">A weighted rotor winds the mainspring naturally as you wear the watch, delivering up to 72 hours of reserve power with synthetic ruby bearings to reduce friction.</p>
-              </div>
-            </div>
-            <div class="col-md-6">
-              <div class="boutique-card">
-                <span class="category-label mb-2">Solar Power</span>
-                <h4 class="mb-2">Citizen Eco-Drive</h4>
-                <p class="small text-muted mb-0">A discreet photovoltaic panel beneath the watch dial converts sunlight or indoor lamps into stored charge, eliminating routine battery swaps for years.</p>
-              </div>
-            </div>
-            <div class="col-md-6">
-              <div class="boutique-card">
-                <span class="category-label mb-2">High-Frequency</span>
-                <h4 class="mb-2">Bulova 262 kHz &amp; Tuning Fork</h4>
-                <p class="small text-muted mb-0">From historic 360 Hz Accutron tuning forks to modern 262 kHz resonators, Bulova movements deliver a fluid sweeping seconds hand with exceptional accuracy.</p>
-              </div>
-            </div>
-            <div class="col-md-6">
-              <div class="boutique-card">
-                <span class="category-label mb-2">Connected</span>
-                <h4 class="mb-2">Smart &amp; Hybrid Sensors</h4>
-                <p class="small text-muted mb-0">Optical heart-rate monitors, multi-band GPS, and crisp OLED screens fit neatly inside stainless steel and titanium cases built for everyday dress wear.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 5. GALLERY ==================== -->
-    <section id="section-gallery" class="spa-section">
-      <span class="eyebrow-tag mb-1">Photography Archive</span>
-      <h2 class="section-heading">Timepiece Gallery</h2>
-      <p class="short-para">Real photographs from our full 22-piece showroom inventory. Filter by category or click any photograph to inspect specifications.</p>
-      <div class="brass-rule"></div>
-
-      <div class="d-flex flex-wrap gap-2 mb-4" id="galleryFilterBar">
-        <button class="filter-tab active" data-gal-filter="All">All Photos <span class="tab-count">22</span></button>
-        <button class="filter-tab" data-gal-filter="Luxury">Luxury <span class="tab-count">8</span></button>
-        <button class="filter-tab" data-gal-filter="Vintage">Vintage <span class="tab-count">6</span></button>
-        <button class="filter-tab" data-gal-filter="Smart Watches">Smart Watches <span class="tab-count">5</span></button>
-        <button class="filter-tab" data-gal-filter="Clocks">Clocks <span class="tab-count">3</span></button>
-      </div>
-
-      <div class="row g-4" id="galleryGrid"></div>
-    </section>
-
-    <!-- ==================== 6. STORE LOCATOR ==================== -->
-    <section id="section-stores" class="spa-section">
-      <span class="eyebrow-tag mb-1">Visit Us In Person</span>
-      <h2 class="section-heading">Store Locator</h2>
-      <p class="short-para">Stop by any Alberto Watch Company boutique to try on a timepiece, drop off a repair, or schedule a written valuation with our appraisers.</p>
-      <div class="brass-rule"></div>
-
-      <div class="row g-4 mb-4">
-        <div class="col-12">
-          <div class="editorial-photo-banner" style="max-height: 310px;">
-            <img src="https://www.studiotonic.ch/fileadmin/_processed_/4/3/csm_Uhrenladen_richtig_designen_web_46ae75e29e.jpg" alt="Alberto Watch Company boutique showroom interior with glass watch counters" />
-          </div>
-        </div>
-      </div>
-
-      <div class="row g-4">
-        <div class="col-lg-4">
-          <div class="boutique-card">
-            <span class="category-label mb-2">Flagship Store</span>
-            <h4 class="mb-2">Fifth Avenue Showroom</h4>
-            <p class="small text-muted mb-2">742 Fifth Avenue, Suite 1200, New York, NY 10019</p>
-            <p class="small mb-1"><strong>Hours:</strong> Mon–Sat, 10:00 AM – 7:00 PM</p>
-            <p class="small mb-3"><strong>Phone:</strong> +1 (212) 555-0194</p>
-            <div class="small text-muted border-top pt-2">Retail • Master Watch Repair • Insurance Appraisals</div>
-          </div>
-        </div>
-        <div class="col-lg-4">
-          <div class="boutique-card">
-            <span class="category-label mb-2">West Coast</span>
-            <h4 class="mb-2">Beverly Hills Salon</h4>
-            <p class="small text-muted mb-2">318 North Rodeo Drive, Beverly Hills, CA 90210</p>
-            <p class="small mb-1"><strong>Hours:</strong> Mon–Sun, 10:30 AM – 6:30 PM</p>
-            <p class="small mb-3"><strong>Phone:</strong> +1 (310) 555-0148</p>
-            <div class="small text-muted border-top pt-2">Vintage Restoration • Private Viewings • Strap Fitting</div>
-          </div>
-        </div>
-        <div class="col-lg-4">
-          <div class="boutique-card">
-            <span class="category-label mb-2">Midwest Studio</span>
-            <h4 class="mb-2">Chicago Michigan Ave</h4>
-            <p class="small text-muted mb-2">640 N Michigan Avenue, Floor 2, Chicago, IL 60611</p>
-            <p class="small mb-1"><strong>Hours:</strong> Tue–Sat, 10:00 AM – 6:00 PM</p>
-            <p class="small mb-3"><strong>Phone:</strong> +1 (312) 555-0172</p>
-            <div class="small text-muted border-top pt-2">Clock Calibration • Battery &amp; Seal Testing • Retail</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 7. SUPPORT ==================== -->
-    <section id="section-support" class="spa-section">
-      <span class="eyebrow-tag mb-1">Workshop &amp; Care</span>
-      <h2 class="section-heading">Repair, Appraisal &amp; Support</h2>
-      <p class="short-para">Estimate your servicing cost and turnaround instantly, or book an in-house appointment with our master watchmakers.</p>
-      <div class="brass-rule"></div>
-
-      <!-- Interactive Service & Appraisal Estimator -->
-      <div class="boutique-card mb-4">
-        <div class="row g-3 align-items-center">
-          <div class="col-lg-4">
-            <span class="category-label mb-2">Instant Estimate</span>
-            <h4 class="mb-1">Workshop &amp; Appraisal Estimator</h4>
-            <p class="small text-muted mb-0">Select your watch category and service type for a transparent benchmark.</p>
-          </div>
-          <div class="col-md-4 col-lg-3">
-            <label class="small fw-semibold mb-1 text-dark" for="estWatchType">Timepiece Type</label>
-            <select id="estWatchType" class="form-select form-select-boutique">
-              <option value="luxury">Luxury Mechanical</option>
-              <option value="vintage">Vintage Heirloom</option>
-              <option value="quartz">Quartz / Eco-Drive</option>
-              <option value="smart">Smart Watch</option>
-              <option value="clock">Mantel / Desk Clock</option>
-            </select>
-          </div>
-          <div class="col-md-4 col-lg-3">
-            <label class="small fw-semibold mb-1 text-dark" for="estServiceType">Service Needed</label>
-            <select id="estServiceType" class="form-select form-select-boutique">
-              <option value="overhaul">Full Mechanical Overhaul</option>
-              <option value="appraisal">Written Insurance Appraisal</option>
-              <option value="seal">Battery &amp; Water-Seal Test</option>
-              <option value="restore">Dial &amp; Case Restoration</option>
-            </select>
-          </div>
-          <div class="col-md-4 col-lg-2">
-            <div class="estimator-result text-center">
-              <div class="small text-uppercase" style="color: var(--gold-bright); letter-spacing: 1px; font-size: 0.68rem;">Est. Range</div>
-              <div class="editorial-serif fs-4 fw-bold text-white lh-sm" id="estCostDisplay">$380 – $550</div>
-              <div class="small opacity-75" style="font-size: 0.72rem;" id="estTimeDisplay">10–14 Business Days</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="row g-4">
-        <div class="col-lg-6">
-          <h4 class="mb-3">Common Service Questions</h4>
-          <div class="accordion accordion-boutique" id="supportFaq">
-            <div class="accordion-item">
-              <h2 class="accordion-header">
-                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">How long does a full mechanical watch service take?</button>
-              </h2>
-              <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#supportFaq">
-                <div class="accordion-body small text-muted">Full disassembly, ultrasonic cleaning, fresh lubrication, and five-position timing checks usually take 10 to 14 business days and include a 2-year workshop warranty.</div>
-              </div>
-            </div>
-            <div class="accordion-item">
-              <h2 class="accordion-header">
-                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">Do you issue written insurance appraisals?</button>
-              </h2>
-              <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#supportFaq">
-                <div class="accordion-body small text-muted">Yes. We inspect case serial numbers, movement authenticity, and current market value to prepare signed insurance valuation letters within 48 hours.</div>
-              </div>
-            </div>
-            <div class="accordion-item">
-              <h2 class="accordion-header">
-                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">Will my watch remain water-resistant after a battery change?</button>
-              </h2>
-              <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#supportFaq">
-                <div class="accordion-body small text-muted">Every battery replacement includes gasket inspection and dry-pressure testing so you know your case seal meets its factory depth rating.</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-lg-6">
-          <div class="boutique-card">
-            <h4 class="mb-2">Schedule a Repair or Appraisal</h4>
-            <p class="small text-muted mb-3">Share a few details about your timepiece and our bench desk will follow up with an appointment slot.</p>
-            <form id="supportForm">
-              <div class="mb-3">
-                <input type="text" class="form-control form-control-boutique" id="supName" placeholder="Your Full Name" required />
-              </div>
-              <div class="mb-3">
-                <input type="email" class="form-control form-control-boutique" id="supEmail" placeholder="Email Address" required />
-              </div>
-              <div class="mb-3">
-                <select class="form-select form-select-boutique" id="supService">
-                  <option>Full Mechanical Overhaul</option>
-                  <option>Written Watch Appraisal</option>
-                  <option>Battery &amp; Water-Seal Service</option>
-                  <option>Vintage Dial &amp; Case Restoration</option>
-                </select>
-              </div>
-              <div class="mb-3">
-                <textarea class="form-control form-control-boutique" id="supNotes" rows="3" placeholder="Watch brand, model, and what you need checked..." required></textarea>
-              </div>
-              <button type="submit" class="btn btn-heritage w-100">Request Service Appointment</button>
-              <div id="supportFeedback" class="alert alert-success mt-3 py-2 small d-none"></div>
-            </form>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 8. ABOUT US ==================== -->
-    <section id="section-about" class="spa-section">
-      <span class="eyebrow-tag mb-1">Our Story</span>
-      <h2 class="section-heading">About Alberto Watch Company</h2>
-      <div class="brass-rule"></div>
-
-      <div class="row g-4 align-items-stretch">
-        <div class="col-lg-7">
-          <div class="boutique-card">
-            <h4 class="mb-3">A Family-Run Watch House Built on Craft</h4>
-            <p class="short-para">
-              Alberto Watch Company opened its doors in 1984 as a neighborhood watch repair bench dedicated to keeping mechanical heirlooms running for the next generation. Over four decades, we have grown into a trusted retail store, repair workshop, and appraisal desk.
-            </p>
-            <p class="short-para mb-0">
-              Whether you are picking out a new Rolex, Citizen Eco-Drive, Michael Kors, or Bulova watch—or bringing in a grandfather's vintage timepiece for servicing—we take the time to explain every detail clearly and honestly.
-            </p>
-          </div>
-        </div>
-        <div class="col-lg-5">
-          <div class="boutique-card">
-            <h4 class="mb-3">Company Contact Details</h4>
-            <div class="spec-line"><span>Organization</span><span>Alberto Watch Company</span></div>
-            <div class="spec-line"><span>Email ID</span><span>concierge@albertowatchcompany.com</span></div>
-            <div class="spec-line"><span>Instagram Page</span><span><a href="https://www.instagram.com/alberto_watch?dmpr=MTZvM2Q4dTR2OXhwdw==" target="_blank" rel="noopener noreferrer" class="footer-link fw-semibold" style="color: var(--gold);">Alberto_watcho_company ↗</a></span></div>
-            <div class="spec-line"><span>Contact Number</span><span>+1 (212) 555-0194</span></div>
-            <div class="spec-line"><span>Address</span><span>742 Fifth Ave, Suite 1200, NY 10019</span></div>
-            <div class="spec-line border-0"><span>Services</span><span>Retail • Repair • Appraisal</span></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 9. CONTACT US ==================== -->
-    <section id="section-contact" class="spa-section">
-      <span class="eyebrow-tag mb-1">Get in Touch</span>
-      <h2 class="section-heading">Contact Us</h2>
-      <p class="short-para">Have a question about stock availability, watch repair turnaround, or insurance appraisals? Reach our team directly below.</p>
-      <div class="brass-rule"></div>
-
-      <div class="row g-4">
-        <div class="col-lg-5">
-          <div class="boutique-card">
-            <h4 class="mb-3">Flagship Desk</h4>
-            <p class="small mb-3"><strong class="d-block text-dark">Physical Address</strong>742 Fifth Avenue, Suite 1200, New York, NY 10019, USA</p>
-            <p class="small mb-3"><strong class="d-block text-dark">Email ID</strong>concierge@albertowatchcompany.com</p>
-            <p class="small mb-3"><strong class="d-block text-dark">Instagram Page</strong><a href="https://www.instagram.com/alberto_watch?dmpr=MTZvM2Q4dTR2OXhwdw==" target="_blank" rel="noopener noreferrer" class="footer-link fw-semibold" style="color: var(--gold);">Alberto_watcho_company ↗</a></p>
-            <p class="small mb-3"><strong class="d-block text-dark">Contact Number</strong>+1 (212) 555-0194 / +1 (800) 555-0188</p>
-            <p class="small mb-0"><strong class="d-block text-dark">Showroom Hours</strong>Monday – Saturday, 10:00 AM – 7:00 PM EST</p>
-          </div>
-        </div>
-        <div class="col-lg-7">
-          <div class="boutique-card">
-            <h4 class="mb-3">Send Us a Note</h4>
-            <form id="contactForm">
-              <div class="row g-3">
-                <div class="col-md-6">
-                  <input type="text" class="form-control form-control-boutique" id="conName" placeholder="Your Name" required />
-                </div>
-                <div class="col-md-6">
-                  <input type="email" class="form-control form-control-boutique" id="conEmail" placeholder="Email Address" required />
-                </div>
-                <div class="col-12">
-                  <input type="text" class="form-control form-control-boutique" id="conSubject" placeholder="Subject (e.g., Rolex Datejust Availability)" required />
-                </div>
-                <div class="col-12">
-                  <textarea class="form-control form-control-boutique" id="conMessage" rows="4" placeholder="Write your message here..." required></textarea>
-                </div>
-                <div class="col-12">
-                  <button type="submit" class="btn btn-heritage">Send Message</button>
-                </div>
-              </div>
-              <div id="contactFeedback" class="alert alert-success mt-3 py-2 small d-none"></div>
-            </form>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 10. SITE MAP ==================== -->
-    <section id="section-sitemap" class="spa-section">
-      <span class="eyebrow-tag mb-1">Directory</span>
-      <h2 class="section-heading">Site Map</h2>
-      <p class="short-para">Quick links to every section and watch collection in the Alberto Watch Company website.</p>
-      <div class="brass-rule"></div>
-
-      <div class="row g-4">
-        <div class="col-md-4">
-          <div class="boutique-card">
-            <h5 class="mb-3">Main Pages</h5>
-            <ul class="list-unstyled d-grid gap-2 mb-0 small">
-              <li><a class="footer-link" data-nav="home">→ Home</a></li>
-              <li><a class="footer-link" data-nav="products" data-category="All">→ Products Catalog (22 Pieces)</a></li>
-              <li><a class="footer-link" data-nav="pricelist">→ Complete Price List</a></li>
-              <li><a class="footer-link" data-nav="technology">→ Watchmaking Technology</a></li>
-              <li><a class="footer-link" data-nav="gallery">→ Photography Gallery</a></li>
-            </ul>
-          </div>
-        </div>
-        <div class="col-md-4">
-          <div class="boutique-card">
-            <h5 class="mb-3">Product Line-Ups</h5>
-            <ul class="list-unstyled d-grid gap-2 mb-0 small">
-              <li><a class="footer-link" data-nav="products" data-category="Luxury">→ Luxury Watches (8)</a></li>
-              <li><a class="footer-link" data-nav="products" data-category="Vintage">→ Vintage Classics (6)</a></li>
-              <li><a class="footer-link" data-nav="products" data-category="Smart Watches">→ Smart Watches (5)</a></li>
-              <li><a class="footer-link" data-nav="products" data-category="Clocks">→ Mantel &amp; Desk Clocks (3)</a></li>
-            </ul>
-          </div>
-        </div>
-        <div class="col-md-4">
-          <div class="boutique-card">
-            <h5 class="mb-3">Customer Care &amp; Info</h5>
-            <ul class="list-unstyled d-grid gap-2 mb-0 small">
-              <li><a class="footer-link" data-nav="stores">→ Store Locator</a></li>
-              <li><a class="footer-link" data-nav="support">→ Repair, Appraisal &amp; Estimator</a></li>
-              <li><a class="footer-link" data-nav="about">→ About Us</a></li>
-              <li><a class="footer-link" data-nav="contact">→ Contact Us</a></li>
-              <li><a class="footer-link" data-nav="sitemap">→ Site Map</a></li>
-              <li><a class="footer-link" href="https://www.instagram.com/alberto_watch?dmpr=MTZvM2Q4dTR2OXhwdw==" target="_blank" rel="noopener noreferrer" style="color: var(--gold); font-weight: 600;">→ Instagram (Alberto_watcho_company) ↗</a></li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- FOOTER -->
-  <footer class="site-footer mt-4">
-    <div class="container">
-      <div class="row align-items-center g-3">
-        <div class="col-md-6">
-          <div class="fw-semibold text-white">Alberto Watch Company</div>
-          <div class="small">742 Fifth Avenue, NY 10019 • concierge@albertowatchcompany.com • +1 (212) 555-0194 • <a href="https://www.instagram.com/alberto_watch?dmpr=MTZvM2Q4dTR2OXhwdw==" target="_blank" rel="noopener noreferrer" style="color: var(--gold-bright); text-decoration: none;">Instagram: Alberto_watcho_company ↗</a></div>
-        </div>
-        <div class="col-md-6 text-md-end">
-          <div class="small" style="color: var(--gold-bright);">Aptech eProject • Batch 2606A (MWF 9–11 AM)</div>
-          <div class="small">Aisha Sabir (CPISM) • Fahad Tunio (HDSE II) • Wasif Bhutto (ADSE)</div>
-        </div>
-      </div>
-    </div>
-  </footer>
-
-  <!-- FLOATING COMPARE TRAY -->
-  <div class="compare-tray" id="compareTray">
-    <span>Selected to compare: <strong id="compareCount" style="color: var(--gold-bright);">0</strong> / 3</span>
-    <button type="button" class="btn btn-sm" id="openCompareModalBtn" style="background: var(--gold); color: #fff; font-weight: 600; border-radius: 999px; padding: 3px 14px;">Compare Now</button>
-    <button type="button" class="btn btn-sm btn-link text-light text-decoration-none p-0" id="clearCompareBtn">Clear</button>
-  </div>
-
-  <!-- BACK TO TOP BUTTON -->
-  <button class="back-to-top" id="backToTopBtn" title="Back to top" aria-label="Back to top">↑</button>
-
-  <!-- WATCH DETAIL POPUP MODAL -->
-  <div class="modal fade modal-boutique" id="watchDetailModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-lg">
-      <div class="modal-content">
-        <div class="modal-header">
-          <div>
-            <span class="category-label mb-1" id="modalWatchCategory"></span>
-            <h4 class="modal-title mb-0" id="modalWatchTitle"></h4>
-          </div>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-        <div class="modal-body p-4">
-          <div class="row g-4 align-items-center">
-            <div class="col-md-5 text-center">
-              <div class="watch-photo-box mb-2" id="modalWatchPhotoBox">
-                <img id="modalWatchImg" src="" alt="" />
-              </div>
-              <div class="price-figure fs-2" id="modalWatchPrice"></div>
-            </div>
-            <div class="col-md-7">
-              <p class="small text-muted mb-3" id="modalWatchDesc"></p>
-              <div class="spec-line"><span>Reference ID</span><span id="modalWatchId"></span></div>
-              <div class="spec-line"><span>Brand</span><span id="modalWatchBrand"></span></div>
-              <div class="spec-line"><span>Movement</span><span id="modalWatchMovement"></span></div>
-              <div class="spec-line"><span>Case Material</span><span id="modalWatchCase"></span></div>
-              <div class="spec-line"><span>Water Resistance</span><span id="modalWatchWater"></span></div>
-              <div class="spec-line border-0"><span>Warranty</span><span id="modalWatchWarranty"></span></div>
-            </div>
-          </div>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-outline-heritage btn-sm" data-bs-dismiss="modal">Close</button>
-          <button type="button" class="btn btn-heritage btn-sm" id="modalInquireBtn">Inquire About This Piece</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- SIDE-BY-SIDE WATCH COMPARISON MODAL -->
-  <div class="modal fade modal-boutique" id="compareModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-xl">
-      <div class="modal-content">
-        <div class="modal-header">
-          <div>
-            <span class="category-label mb-1">Side-by-Side Comparison</span>
-            <h4 class="modal-title mb-0">Compare Selected Timepieces</h4>
-          </div>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-        <div class="modal-body p-4">
-          <div class="table-responsive" id="compareModalBody"></div>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-outline-heritage btn-sm" data-bs-dismiss="modal">Close</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- SAVED PIECES / WISHLIST MODAL -->
-  <div class="modal fade modal-boutique" id="wishlistModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-lg">
-      <div class="modal-content">
-        <div class="modal-header">
-          <div>
-            <span class="category-label mb-1">Personal Shortlist</span>
-            <h4 class="modal-title mb-0">Your Saved Timepieces</h4>
-          </div>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-        <div class="modal-body p-4" id="wishlistModalBody"></div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-outline-heritage btn-sm" data-bs-dismiss="modal">Continue Browsing</button>
-          <button type="button" class="btn btn-heritage btn-sm" id="wishlistInquireBtn">Inquire About Saved Pieces</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- CONTINUOUS BOTTOM SCROLLING TICKER -->
-  <div class="bottom-ticker" role="status" aria-live="polite">
-    <div class="ticker-badge">Live Ticker</div>
-    <div class="ticker-track">
-      <div class="ticker-content" id="tickerText">
-        Alberto Watch Company — Loading live date, time, and location...
-      </div>
-    </div>
-  </div>
-
-  <!-- jQuery & Bootstrap 5 JS -->
-  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
-  <script>
-    // =========================================================================
-    // 1. EXPANDED JSON PRODUCT CATALOG (22 TIMEPIECES WITH REAL PHOTOGRAPHY)
-    // =========================================================================
-    const watchCatalog = [
-      {
-        id: "AWC-001",
-        name: "Rolex Submariner Date",
-        brand: "Rolex",
+</div>
+</footer>
+<div class="ticker"><div class="ticker-content">
+<span id="liveDateTime"></span>
+<span id="liveLocation">LOCATION: KARACHI, PAKISTAN</span>
+<span>ALBERTO WATCH COMPANY | TIMELESS ELEGANCE</span>
+</div></div>
+<div class="cart-overlay" id="cartOverlay"></div>
+<div class="cart-drawer" id="cartDrawer">
+<div class="cart-drawer-header">
+<h3>Shopping Bag</h3>
+<button class="cart-close" id="closeCart">
+<i class="bi bi-x-lg"></i>
+</button>
+</div>
+<div class="cart-drawer-items" id="drawerCartItems">
+</div>
+<div class="cart-drawer-footer">
+<div class="cart-total-row">
+<span>Subtotal</span>
+<strong id="drawerCartTotal">$0</strong>
+</div>
+<button class="btn btn-gold w-100 mt-3" onclick="checkoutMessage()">
+            Proceed to Checkout
+        </button>
+<p class="text-center mt-3">Timeless Elegance by Alberto</p>
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+const products = [
+    {
+        id: 1,
+        name: "Royal Heritage",
         category: "Luxury",
-        price: 10250,
-        movement: "Perpetual Self-Winding Calibre 3235",
-        caseMaterial: "904L Oystersteel & Ceramic Bezel",
-        waterResistance: "300m / 1000ft",
-        warranty: "5-Year International Warranty",
-        fitMode: "cover",
-        image: "https://www.rocca1794.com/media/.renditions/wysiwyg/rolex-submariner-ambiance-m124060-0001-portrait.jpg",
-        fallback: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRb0mgOyYxwl1PGCGiBZSnaM9gV2lLOehiH0tgsC-YonVQXaNNVRHZ-rLao&s=10",
-        description: "Classic stainless steel dive chronometer with a unidirectional black ceramic bezel and luminous hour markers."
-      },
-      {
-        id: "AWC-002",
-        name: "Rolex Datejust 41 Gold",
-        brand: "Rolex",
-        category: "Luxury",
-        price: 13800,
-        movement: "Automatic Superlative Chronometer",
-        caseMaterial: "18k Yellow Gold & Oystersteel",
-        waterResistance: "100m / 330ft",
-        warranty: "5-Year International Warranty",
-        fitMode: "contain",
-        image: "https://www.hlgross.com/cdn/shop/files/m126333-0010_Slide1_630X630_crop_center.png?v=1780383254",
-        fallback: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR9Ciol6MhPSE0VyxXA0yKY9ISdpJEeEOPHh64rVl5FCwZC2iBoODPJCaQ&s=10",
-        description: "Signature two-tone Jubilee bracelet paired with a fluted 18k yellow gold bezel and champagne sunburst dial."
-      },
-      {
-        id: "AWC-003",
-        name: "Bulova Precisionist X",
-        brand: "Bulova",
-        category: "Luxury",
-        price: 1195,
-        movement: "262 kHz High-Frequency Quartz",
-        caseMaterial: "Brushed Stainless Steel",
-        waterResistance: "300m / 1000ft",
-        warranty: "3-Year Limited Warranty",
-        fitMode: "cover",
-        image: "https://content.easyliveauction.com/auctions/images_lots/62B571163A46F31CFE11CA53ECA06E33_pet03/1100133530_PREVIEW.JPG",
-        fallback: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTVO8JHjZS3a7KOPRo02WNZewjiW8NTjXGVelx9JkkfG2rrv5grvceDnBE&s=10",
-        description: "Heavy-duty chronograph powered by Bulova's 262 kHz high-frequency quartz movement with a sweeping seconds hand."
-      },
-      {
-        id: "AWC-004",
-        name: "Michael Kors Lexington Gold",
-        brand: "Michael Kors",
-        category: "Luxury",
-        price: 325,
-        movement: "Precision Chronograph Quartz",
-        caseMaterial: "Gold-Tone Stainless Steel",
-        waterResistance: "100m / 330ft",
-        warranty: "2-Year International Warranty",
-        fitMode: "cover",
-        image: "https://images.montres-outlet.com/products/michael-kors-montre-michael-kors-mk3477-runway-en-acier-dore-jaune-42-mm-mk3477-vue-3-v1780324738591.webp",
-        fallback: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS90nBnw2NxrdjWT9iGizbD8_FPEPTZMXXK8LYqC9KNeHgeKmyLrk7AX17s&s=10",
-        description: "Warm polished gold-tone bracelet watch with clean baton markers designed for both formal and everyday wear."
-      },
-      {
-        id: "AWC-005",
-        name: "Bulova Heritage 1968",
-        brand: "Bulova",
+        price: 2499,
+        movement: "Automatic",
+        image: "https://images.unsplash.com/photo-1524805444758-089113d48a6d?w=800",
+        description: "A sophisticated luxury timepiece featuring elegant detailing, a premium finish and precision automatic movement."
+    },
+    {
+        id: 2,
+        name: "Classic Silver",
+        category: "Classic",
+        price: 899,
+        movement: "Quartz",
+        image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800",
+        description: "A timeless silver watch designed for everyday elegance and comfortable wear."
+    },
+    {
+        id: 3,
+        name: "Vintage Gold",
         category: "Vintage",
-        price: 695,
-        movement: "Mechanical Hand-Wind 17-Jewel",
-        caseMaterial: "14k Gold Dress Case & Leather Strap",
-        waterResistance: "30m / Splash Resistant",
-        warranty: "2-Year Alberto Workshop Warranty",
-        fitMode: "cover",
-        image: "https://www.analogshift.com/cdn/shop/files/AS11851_40993006_BULOVA_14KYGL9--7.jpg?v=1773949821&width=1500",
-        fallback: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSEDpy9zDMi6o_HxypY72zUr31WmQtpTgmtic6w0qWaWUKNhPHmsixUH3I&s=10",
-        description: "Restored mid-century Bulova dress watch with subsidiary seconds dial, sculpted gold lugs, and hand-stitched brown alligator strap."
-      },
-      {
-        id: "AWC-006",
-        name: "Rolex Oyster Perpetual 1972",
-        brand: "Rolex",
-        category: "Vintage",
-        price: 7450,
-        movement: "Vintage Automatic Calibre 1570",
-        caseMaterial: "34mm Brushed Stainless Steel",
-        waterResistance: "50m / 165ft",
-        warranty: "2-Year Alberto Workshop Warranty",
-        fitMode: "cover",
-        image: "https://cdn.wristler.eu/blog-image-2x/fee1b6d17328f591d685be12cab9471b-",
-        fallback: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR6gkbHE401Bb7MA8XkvQQuYXV80a2cnwuHo6BulCQ8Ofi8z9lh2L9MqOE&s=10",
-        description: "Collector-grade vintage black-dial Oyster Perpetual with gilt hands and original rivet steel bracelet, authenticated in-house."
-      },
-      {
-        id: "AWC-007",
-        name: "Citizen Classic Auto 1978",
-        brand: "Citizen",
-        category: "Vintage",
-        price: 540,
-        movement: "21-Jewel Automatic Calibre 8200",
-        caseMaterial: "Brushed Steel Cushion Case",
-        waterResistance: "30m / 100ft",
-        warranty: "2-Year Alberto Workshop Warranty",
-        fitMode: "cover",
-        image: "https://i.etsystatic.com/62798792/r/il/9d983e/8112947922/il_570xN.8112947922_6a2f.jpg",
-        fallback: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTWAOdvj3hy3Vfz7W3jVLcZoHFhu57K6htL5FR6v4w_no88gCpN-6OXEVw&s=10",
-        description: "1970s Japanese automatic featuring a retro emerald-green faceted dial, framed day-date window, and integrated steel bracelet."
-      },
-      {
-        id: "AWC-008",
-        name: "Michael Kors Bradshaw Gen 6",
-        brand: "Michael Kors",
-        category: "Smart Watches",
-        price: 395,
-        movement: "Wear OS Smart Core + Fast Charge",
-        caseMaterial: "Rose-Gold Accent Steel & Silicone Strap",
-        waterResistance: "30m / Swimproof",
-        warranty: "2-Year Smart Hardware Warranty",
-        fitMode: "contain",
-        image: "https://shopows.pk/cdn/shop/files/MKT5055_c79032cc-d2e8-49a9-b7cc-3d38545435e6.jpg?v=1753269933&width=1200",
-        fallback: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ_B4iPUYzhjnFtBFi7O4WWQJNKMCsOlB3k5oicZm-NstfaSqSAWGNNk_2x&s=10",
-        description: "Fashion-forward touchscreen smartwatch with customizable faces, heart-rate tracking, world time, and quick smartphone notifications."
-      },
-      {
-        id: "AWC-009",
-        name: "Citizen CZ Smart Hybrid",
-        brand: "Citizen",
-        category: "Smart Watches",
-        price: 375,
-        movement: "Hybrid Analog + Smart Wellness Display",
-        caseMaterial: "Brushed Stainless Steel",
-        waterResistance: "30m / Splash Resistant",
-        warranty: "2-Year Smart Hardware Warranty",
-        fitMode: "contain",
-        image: "https://leomarksjewelers.com/wp-content/uploads/2025/04/JX2010-55E-1.webp",
-        fallback: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRbyECPES5asCb65HkH3jTWMk5PpztREfEYAZCJLLMW1YJRE3hkkSnE1xY&s=10",
-        description: "Traditional physical watch hands layered over a sharp monochrome e-ink smart readout tracking steps, heart rate, and distance."
-      },
-      {
-        id: "AWC-010",
-        name: "Alberto ChronoPulse Pro",
-        brand: "Alberto",
-        category: "Smart Watches",
-        price: 490,
-        movement: "Dual-Band GPS + AMOLED Biometric Core",
-        caseMaterial: "Graphite Titanium & Sapphire Lens",
-        waterResistance: "100m / 10 ATM",
-        warranty: "3-Year Alberto Warranty",
-        fitMode: "cover",
-        image: "https://www.hodinky-365.com/fotky/orig/f290/garmin-fenix-8-pro-amoled-47mm-sapphire-titanium-graphite_304700_455570.jpg",
-        fallback: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR_hyrGqQz-G6o9Ibhmixr90YNubWQwzHblnU6ubow-vDxW6n-sLEVdMXI_&s=10",
-        description: "Rugged titanium multisport smartwatch with sapphire crystal protection, bright AMOLED screen, and multi-day battery life."
-      },
-      {
-        id: "AWC-011",
-        name: "Citizen Eco-Drive Promaster",
-        brand: "Citizen Eco-Drive",
+        price: 1299,
+        movement: "Automatic",
+        image: "https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=800",
+        description: "Inspired by traditional watchmaking, this vintage design combines character with modern reliability."
+    },
+    {
+        id: 4,
+        name: "Modern Pulse",
+        category: "Smart",
+        price: 499,
+        movement: "Digital",
+        image: "https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?w=800",
+        description: "A contemporary smartwatch concept with digital features and a modern everyday design."
+    },
+    {
+        id: 5,
+        name: "Executive Black",
         category: "Luxury",
-        price: 595,
-        movement: "Light-Powered Eco-Drive E168",
-        caseMaterial: "Brushed Steel & Unidirectional Bezel",
-        waterResistance: "200m / ISO Diver Certified",
-        warranty: "5-Year Eco-Drive Warranty",
-        fitMode: "cover",
-        image: "https://cdn.accentuate.io/44670137040962/2755981672514/2026_07_Citizen_BN0265-00A_01_crop-v1785786171701.JPG?960x986&transform=resize=900",
-        fallback: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS72tPlF-VkY2gkm6I5BQTmQ4kujsUQPgUrjz_otOJarC9cINyrgEfSZsC5&s=10",
-        description: "ISO-certified 200m diver powered cleanly by natural or indoor light—never needing a battery replacement."
-      },
-      {
-        id: "AWC-012",
-        name: "Citizen Eco-Drive Corso",
-        brand: "Citizen Eco-Drive",
+        price: 1899,
+        movement: "Automatic",
+        image: "https://images.unsplash.com/photo-1539874754764-5a96559165b0?w=800",
+        description: "A bold black luxury timepiece designed for formal occasions and distinctive style."
+    },
+    {
+        id: 6,
+        name: "Heritage Brown",
         category: "Vintage",
-        price: 425,
-        movement: "Solar Eco-Drive Calibre E111",
-        caseMaterial: "Two-Tone Gold & Stainless Steel",
-        waterResistance: "100m / 330ft",
-        warranty: "5-Year Eco-Drive Warranty",
-        fitMode: "contain",
-        image: "https://citizenwatchsa.co.za/cdn/shop/files/Citizen-Eco-Drive-2-Tone-Silver-Dial-Date-Dress-Watch_800x.jpg?v=1791145281",
-        fallback: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTy_VcWM4hmZvHqyZX6WewtEsIDp2bHsxjBXy8S4Cg8Yw_v8sq-qUZYMq0&s=10",
-        description: "Timeless two-tone silver dial dress watch pairing classic vintage proportions with solar-charged reliability."
-      },
-      {
-        id: "AWC-013",
-        name: "Alberto Grand Mantel Clock",
-        brand: "Alberto Heritage",
-        category: "Clocks",
-        price: 890,
-        movement: "Westminster Quarter-Hour Chime Quartz",
-        caseMaterial: "Solid Hand-Rubbed Oak & Brass Bezel",
-        waterResistance: "Indoor Precision Clock",
-        warranty: "5-Year Atelier Warranty",
-        fitMode: "cover",
-        image: "https://i.etsystatic.com/5628690/r/il/61060b/8496021241/il_fullxfull.8496021241_mfs8.jpg",
-        fallback: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSzEDl_XvExrABzq4_zF4XBPdj3NTRWgcZov5dHMvsaagFU8AUO5vcJqzA&s=10",
-        description: "Traditional tambour-style wooden mantel clock featuring Roman numerals, ornate filigree hands, and warm Westminster chimes."
-      },
-      {
-        id: "AWC-014",
-        name: "Alberto Imperial Wall Regulator",
-        brand: "Alberto Heritage",
-        category: "Clocks",
-        price: 1250,
-        movement: "8-Day Mechanical Pendulum Chime",
-        caseMaterial: "Walnut Wood Cabinet & Brass Pendulum",
-        waterResistance: "Indoor Precision Clock",
-        warranty: "5-Year Atelier Warranty",
-        fitMode: "cover",
-        image: "https://howardmiller.com/cdn/shop/files/hmw-625468-01-hero.webp?v=1789023802&width=2048",
-        fallback: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTA6LiBJJD1k2B7IyME5hxcTdmPh1otmxK2iIx99CE5EeklHmwDST1l0eyS&s=10",
-        description: "Hand-finished walnut wall clock with a brushed brass pendulum and clean cream Roman numeral dial for living rooms or studies."
-      },
-      {
-        id: "AWC-015",
-        name: "Rolex Cosmograph Daytona",
-        brand: "Rolex",
+        price: 1099,
+        movement: "Quartz",
+        image: "https://images.unsplash.com/photo-1434056886845-dac89ffe9b56?w=800",
+        description: "A vintage-inspired watch with a warm classic appearance and dependable movement."
+    },
+    {
+        id: 7,
+        name: "Ocean Blue",
+        category: "Classic",
+        price: 799,
+        movement: "Quartz",
+        image: "https://images.unsplash.com/photo-1614164185128-e4ec99c436d7?w=800",
+        description: "A versatile blue-dial watch that brings a fresh look to a traditional design."
+    },
+    {
+        id: 8,
+        name: "Digital Pro",
+        category: "Smart",
+        price: 599,
+        movement: "Digital",
+        image: "https://images.unsplash.com/photo-1544117519-31a4b719223d?w=800",
+        description: "A modern digital watch concept with a clean display and practical features."
+    },
+    {
+        id: 9,
+        name: "Golden Majesty",
         category: "Luxury",
-        price: 15900,
-        movement: "Perpetual Chronograph Calibre 4131",
-        caseMaterial: "904L Oystersteel & Tachymeter Bezel",
-        waterResistance: "100m / 330ft",
-        warranty: "5-Year International Warranty",
-        fitMode: "cover",
-        image: "https://happyjewelers.com/cdn/shop/articles/Screenshot_2026-03-31_at_9.32.30_AM.png?v=1785504648",
-        fallback: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS0-6E8FPu-vkdZgeSYrXxE1fxUWnZCDJjhXvllQcneVUUp9daLW6EIXJA-&s=10",
-        description: "Iconic racing chronograph engineered with a deep sunburst dial, screw-down pushers, and 72-hour mechanical power reserve."
-      },
-      {
-        id: "AWC-016",
-        name: "Bulova Marine Star Chronograph",
-        brand: "Bulova",
-        category: "Luxury",
-        price: 675,
-        movement: "6-Hand Precision Chronograph Quartz",
-        caseMaterial: "Brushed Stainless Steel & Ratchet Bezel",
-        waterResistance: "200m / 660ft",
-        warranty: "3-Year Limited Warranty",
-        fitMode: "cover",
-        image: "https://i.ebayimg.com/images/g/m-wAAeSw1yVqevJJ/s-l1200.jpg",
-        fallback: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSVbnhilsf3B44w1Yh405g937y176Kba9rdYL8ZP6VN87epwju_lZS2BFCR&s=10",
-        description: "Maritime-inspired deep ocean blue dial with crisp luminous markers, 1/20th second chronograph, and solid steel bracelet."
-      },
-      {
-        id: "AWC-017",
-        name: "Citizen Eco-Drive Calendrier",
-        brand: "Citizen Eco-Drive",
-        category: "Luxury",
-        price: 550,
-        movement: "Solar Eco-Drive Moonphase Calibre 8729",
-        caseMaterial: "Gold-Tone Steel & Mother-of-Pearl Dial",
-        waterResistance: "50m / 165ft",
-        warranty: "5-Year Eco-Drive Warranty",
-        fitMode: "contain",
-        image: "https://slimages.macysassets.com/is/image/MCY/products/7/optimized/22531787_fpx.tif?fmt=jpeg&wid=700",
-        fallback: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRZoY2WmB_AYdoQAUR4q5E3x7Fhhy6YcMsIvr4uCaVwr3aB4XWglpUJwk07&s=10",
-        description: "Elegant gold-tone solar calendar watch showcasing diamond-accented indices, day-month sub-dials, and a luminous moonphase."
-      },
-      {
-        id: "AWC-018",
-        name: "Bulova Accutron Spaceview 1965",
-        brand: "Bulova",
+        price: 3299,
+        movement: "Automatic",
+        image: "https://images.unsplash.com/photo-1547996160-81dfa63595aa?w=800",
+        description: "An elegant gold-inspired timepiece with a premium appearance and refined design."
+    },
+    {
+        id: 10,
+        name: "Timeless Steel",
+        category: "Classic",
+        price: 950,
+        movement: "Quartz",
+        image: "https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=800",
+        description: "A beautifully balanced stainless-steel watch for everyday sophistication."
+    },
+    {
+        id: 11,
+        name: "Retro Collection",
         category: "Vintage",
-        price: 1650,
-        movement: "360 Hz Electronic Tuning Fork Calibre 214",
-        caseMaterial: "14k Gold-Filled Cushion Case & Leather",
-        waterResistance: "30m / Vintage Dress",
-        warranty: "2-Year Alberto Workshop Warranty",
-        fitMode: "cover",
-        image: "https://i.ebayimg.com/images/g/ZW0AAOSwolhj9yqr/s-l400.png",
-        fallback: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT4VhJCI1w5dkWbII5zG921onhyPOcCqSd7bgSYro38qGt24o4zibEs3-0&s=10",
-        description: "Historic open-dial 1965 collector piece revealing its signature emerald coils and humming tuning-fork resonator."
-      },
-      {
-        id: "AWC-019",
-        name: "Rolex Air-King Vintage 1969",
-        brand: "Rolex",
-        category: "Vintage",
-        price: 5850,
-        movement: "Vintage Automatic Calibre 1520",
-        caseMaterial: "34mm Oystersteel & Smooth Bezel",
-        waterResistance: "50m / 165ft",
-        warranty: "2-Year Alberto Workshop Warranty",
-        fitMode: "cover",
-        image: "https://shop.hodinkee.com/cdn/shop/products/2591-RolexAirking-Wrist_grande.jpg?v=1621994753",
-        fallback: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ8Fw6TScRDAKPisgYhtcjAc557U6qtJDj1Sll1RokoaxaDWtNIM3-uPV8&s=10",
-        description: "Understated late-1960s silver-sunburst Air-King Ref. 5500 serviced and authenticated by our senior Swiss watchmakers."
-      },
-      {
-        id: "AWC-020",
-        name: "Michael Kors Access Sofie Gen 6",
-        brand: "Michael Kors",
-        category: "Smart Watches",
-        price: 410,
-        movement: "Wear OS Touchscreen + Dual Time",
-        caseMaterial: "Pavé Crystal Bezel & Silver Steel",
-        waterResistance: "30m / Splash Proof",
-        warranty: "2-Year Smart Hardware Warranty",
-        fitMode: "contain",
-        image: "https://media.watchia.com/catalog/product/cache/074b491b7c680a360b2429f2a25e33dc/m/k/mkt5024_1.jpg",
-        fallback: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSdEwXdg1xptE2VvaP75duBpif7D7lJN3Eg1gUbRfCt22Tb9WOQ9MhtqRiO&s=10",
-        description: "Jewelry-inspired smartwatch trimmed with pavé stones, crisp full-round AMOLED dial, and instant smartphone notifications."
-      },
-      {
-        id: "AWC-021",
-        name: "Citizen CZ Smart Touchscreen Gen 2",
-        brand: "Citizen",
-        category: "Smart Watches",
-        price: 435,
-        movement: "Wear OS Wellness + Readiness Engine",
-        caseMaterial: "44mm Black IP Brushed Stainless Steel",
-        waterResistance: "30m / Swimproof",
-        warranty: "2-Year Smart Hardware Warranty",
-        fitMode: "contain",
-        image: "https://i.ebayimg.com/00/s/MTYwMFgxMTI1/z/k~oAAOSwz6hl6jVu/$_57.JPG?set_id=880000500F",
-        fallback: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQX8CT47TXFnyie2GvlHkKmeO0VQTa32d7KK_4052hudt90ZHS_wK2OlE0&s=10",
-        description: "Stealth black anodized steel smartwatch featuring customizable sport bezels, heart-rate alerts, and daily fatigue tracking."
-      },
-      {
-        id: "AWC-022",
-        name: "Alberto Brass Skeleton Desk Clock",
-        brand: "Alberto Heritage",
-        category: "Clocks",
-        price: 1120,
-        movement: "8-Day Exposed Brass Gear Mechanical",
-        caseMaterial: "Hand-Pierced Brass & Blown Glass Dome",
-        waterResistance: "Indoor Precision Clock",
-        warranty: "5-Year Atelier Warranty",
-        fitMode: "cover",
-        image: "https://www.sellingantiques.co.uk/photosnew/dealer_quietstreetbath/dealer_quietstreetbath_highres_1794681278070-4602558130.jpg",
-        fallback: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSoHeccCnrtQiDblrNftOp8H_G7JIn3HQwmnQbrm_ANNoaxJaSpYbf21ZM&s=10",
-        description: "Architectural open-frame brass skeleton timepiece under a crystal-clear glass dome, revealing every turning wheel and escapement."
-      }
-    ];
-
-    // =========================================================================
-    // 2. RENDER PRODUCTS, GALLERY, PRICE LIST, MODAL, COMPARE & WISHLIST
-    // =========================================================================
-    let activeCategory = "All";
-    let activeGalleryCategory = "All";
-    let selectedModalWatch = null;
-    let compareIds = [];
-    let wishlistIds = [];
-
-    function buildPhotoTag(item) {
-      return `<img src="${item.image}" alt="${item.name} - ${item.brand}" loading="lazy" onerror="this.onerror=null;this.src='${item.fallback}';" />`;
+        price: 1450,
+        movement: "Automatic",
+        image: "https://images.unsplash.com/photo-1508057198894-247b23fe5ade?w=800",
+        description: "A retro-inspired design that celebrates the heritage of traditional watchmaking."
+    },
+    {
+        id: 12,
+        name: "Active One",
+        category: "Smart",
+        price: 699,
+        movement: "Digital",
+        image: "https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=800",
+        description: "A contemporary wearable designed for connected everyday lifestyles."
     }
+];
 
-    function updateCompareTray() {
-      $("#compareCount").text(compareIds.length);
-      if (compareIds.length > 0) {
-        $("#compareTray").css("display", "flex");
-      } else {
-        $("#compareTray").hide();
-      }
-    }
+let cart = JSON.parse(localStorage.getItem("albertoCart")) || [];
+let activeCategory = "All";
 
-    function updateWishlistBadge() {
-      $("#wishlistCountBadge").text(wishlistIds.length);
-    }
+function formatPrice(price) {
+    return "$" + price.toLocaleString("en-US");
+}
 
-    function renderProducts(category = activeCategory) {
-      activeCategory = category;
-      $("#categoryFilterBar .filter-tab").removeClass("active");
-      $(`#categoryFilterBar .filter-tab[data-filter="${category}"]`).addClass("active");
-
-      const query = ($("#productSearchInput").val() || "").toLowerCase().trim();
-      const brand = $("#productBrandSelect").val() || "All";
-      const sort = $("#productSortSelect").val() || "default";
-
-      let items = watchCatalog.filter(w => {
-        const matchCat = category === "All" || w.category === category;
-        const matchBrand = brand === "All" || w.brand === brand;
-        const matchQ = !query ||
-          w.name.toLowerCase().includes(query) ||
-          w.brand.toLowerCase().includes(query) ||
-          w.movement.toLowerCase().includes(query) ||
-          w.id.toLowerCase().includes(query);
-        return matchCat && matchBrand && matchQ;
-      });
-
-      if (sort === "low") items.sort((a, b) => a.price - b.price);
-      if (sort === "high") items.sort((a, b) => b.price - a.price);
-
-      const $grid = $("#productsGrid");
-      $grid.fadeOut(110, function () {
-        $grid.empty();
-        if (!items.length) {
-          $grid.append(`<div class="col-12"><div class="boutique-card text-center text-muted py-5">No matching timepieces found. Try clearing your search or brand filter.</div></div>`);
-        } else {
-          items.forEach(item => {
-            const containCls = item.fitMode === "contain" ? "photo-contain" : "";
-            const isSelected = compareIds.includes(item.id);
-            const isSaved = wishlistIds.includes(item.id);
-            $grid.append(`
-              <div class="col-sm-6 col-lg-4 col-xl-3">
-                <div class="boutique-card d-flex flex-column">
-                  <div class="d-flex justify-content-between align-items-center mb-2 gap-1">
-                    <span class="category-label">${item.category}</span>
-                    <div class="d-flex align-items-center gap-1">
-                      <button type="button" class="btn-compare-toggle ${isSelected ? 'selected' : ''}" data-compare="${item.id}">
-                        ${isSelected ? '✓ Compared' : '+ Compare'}
-                      </button>
-                      <button type="button" class="btn-wish-toggle ${isSaved ? 'saved' : ''}" data-wish="${item.id}" title="Save to shortlist">
-                        ${isSaved ? '♥' : '♡'}
-                      </button>
+function createProductCard(product) {
+    return `
+        <div class="col-sm-6 col-lg-4">
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="${product.image}" alt="${product.name}" loading="lazy">
+                    <span class="product-tag">${product.category}</span>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">ALBERTO COLLECTION</span>
+                    <h5>${product.name}</h5>
+                    <p>${product.description}</p>
+                    <div class="product-price">${formatPrice(product.price)}</div>
+                    <div class="product-actions">
+                        <button class="btn btn-outline-gold" onclick="showProductDetails(${product.id})">Details</button>
+                        <button class="btn btn-gold" onclick="addToCart(${product.id})">
+                            <i class="bi bi-bag-plus"></i> Add
+                        </button>
                     </div>
-                  </div>
-                  <div class="watch-photo-box ${containCls}">${buildPhotoTag(item)}</div>
-                  <div class="small fw-semibold" style="color: var(--gold);">${item.brand} • <span class="text-muted fw-normal">${item.id}</span></div>
-                  <h5 class="mb-2">${item.name}</h5>
-                  <p class="small text-muted mb-3 flex-grow-1">${item.description}</p>
-                  <div class="d-flex justify-content-between align-items-center pt-2 border-top" style="border-color: var(--hairline) !important;">
-                    <span class="price-figure">$${item.price.toLocaleString()}</span>
-                    <button class="btn btn-sm btn-outline-heritage view-watch-btn" data-id="${item.id}">View Details</button>
-                  </div>
                 </div>
-              </div>
-            `);
-          });
-        }
-        $grid.fadeIn(190);
-      });
-    }
-
-    function openCompareModal() {
-      const selected = compareIds.map(id => watchCatalog.find(w => w.id === id)).filter(Boolean);
-      if (selected.length < 2) {
-        alert("Please select at least 2 timepieces to compare side by side.");
-        return;
-      }
-      const cols = selected.map(w => `
-        <th class="text-center">
-          <div class="mb-1">${w.name}</div>
-          <div class="small fw-normal" style="color: var(--gold-bright);">$${w.price.toLocaleString()}</div>
-        </th>`).join("");
-
-      const photoCells = selected.map(w => `
-        <td class="text-center">
-          <div class="watch-photo-box ${w.fitMode === 'contain' ? 'photo-contain' : ''} mx-auto mb-0" style="max-width: 190px;">
-            ${buildPhotoTag(w)}
-          </div>
-        </td>`).join("");
-
-      const makeRow = (label, fn) => `
-        <tr>
-          <td class="fw-semibold text-dark" style="background: var(--surface-warm); width: 170px;">${label}</td>
-          ${selected.map(w => `<td class="text-center">${fn(w)}</td>`).join("")}
-        </tr>`;
-
-      $("#compareModalBody").html(`
-        <table class="table table-boutique align-middle">
-          <thead>
-            <tr>
-              <th>Specification</th>
-              ${cols}
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td class="fw-semibold text-dark" style="background: var(--surface-warm);">Photograph</td>${photoCells}</tr>
-            ${makeRow("Reference ID", w => `<span class="fw-semibold" style="color: var(--gold);">${w.id}</span>`)}
-            ${makeRow("Brand", w => w.brand)}
-            ${makeRow("Line-Up", w => `<span class="category-label">${w.category}</span>`)}
-            ${makeRow("Movement", w => w.movement)}
-            ${makeRow("Case Material", w => w.caseMaterial)}
-            ${makeRow("Water Resistance", w => w.waterResistance)}
-            ${makeRow("Warranty", w => w.warranty)}
-          </tbody>
-        </table>
-      `);
-      new bootstrap.Modal(document.getElementById("compareModal")).show();
-    }
-
-    function openWishlistModal() {
-      const saved = wishlistIds.map(id => watchCatalog.find(w => w.id === id)).filter(Boolean);
-      const $body = $("#wishlistModalBody");
-      if (!saved.length) {
-        $body.html(`<div class="text-center py-4 text-muted">You have not saved any timepieces yet. Click the <strong>♡</strong> icon on any watch card to bookmark it here.</div>`);
-        $("#wishlistInquireBtn").prop("disabled", true);
-      } else {
-        $("#wishlistInquireBtn").prop("disabled", false);
-        const rows = saved.map(w => `
-          <div class="d-flex align-items-center justify-content-between gap-3 py-2 border-bottom" style="border-color: var(--hairline) !important;">
-            <div class="d-flex align-items-center gap-3">
-              <img src="${w.image}" alt="${w.name}" onerror="this.onerror=null;this.src='${w.fallback}';" style="width:64px;height:48px;object-fit:cover;border-radius:6px;border:1px solid var(--hairline);" />
-              <div>
-                <div class="fw-semibold text-dark">${w.name} <span class="small text-muted">(${w.id})</span></div>
-                <div class="small" style="color: var(--gold);">${w.brand} • $${w.price.toLocaleString()}</div>
-              </div>
             </div>
-            <button type="button" class="btn btn-sm btn-outline-heritage remove-wish-btn" data-remove-wish="${w.id}">Remove</button>
-          </div>
-        `).join("");
-        $body.html(rows);
-      }
-      new bootstrap.Modal(document.getElementById("wishlistModal")).show();
-    }
+        </div>
+    `;
+}
 
-    function renderGallery(category = activeGalleryCategory) {
-      activeGalleryCategory = category;
-      $("#galleryFilterBar .filter-tab").removeClass("active");
-      $(`#galleryFilterBar .filter-tab[data-gal-filter="${category}"]`).addClass("active");
+function displayProducts(category = "All") {
+    activeCategory = category;
 
-      const items = category === "All"
-        ? watchCatalog
-        : watchCatalog.filter(w => w.category === category);
+    const container = document.getElementById("productContainer");
 
-      const $g = $("#galleryGrid");
-      $g.fadeOut(110, function () {
-        $g.empty();
-        items.forEach(item => {
-          const containCls = item.fitMode === "contain" ? "photo-contain" : "";
-          $g.append(`
-            <div class="col-sm-6 col-md-4 col-lg-3">
-              <div class="boutique-card text-center view-watch-btn" style="cursor:pointer;" data-id="${item.id}">
-                <div class="watch-photo-box ${containCls} mb-3">${buildPhotoTag(item)}</div>
-                <div class="small fw-semibold" style="color: var(--gold);">${item.brand} • ${item.category}</div>
-                <h6 class="mb-1 text-dark">${item.name}</h6>
-                <div class="small text-muted">$${item.price.toLocaleString()} • Click for specs</div>
-              </div>
-            </div>
-          `);
+    if (!container) return;
+
+    const filtered = category === "All"
+        ? products
+        : products.filter(product => product.category === category);
+
+    container.innerHTML = filtered.length
+        ? filtered.map(createProductCard).join("")
+        : '<div class="col-12 text-center">No watches found.</div>';
+}
+
+function displayFeaturedProducts() {
+    const container = document.getElementById("featuredProducts");
+
+    if (!container) return;
+
+    container.innerHTML = products.slice(0, 3)
+        .map(createProductCard).join("");
+}
+
+document.querySelectorAll(".filter-btn").forEach(button => {
+    button.addEventListener("click", function() {
+        document.querySelectorAll(".filter-btn").forEach(item => {
+            item.classList.remove("active");
         });
-        $g.fadeIn(190);
-      });
-    }
 
-    function renderPriceList() {
-      const q = ($("#priceSearchInput").val() || "").toLowerCase().trim();
-      const cat = $("#priceCategorySelect").val();
-      const sort = $("#priceSortSelect").val();
-
-      let list = watchCatalog.filter(item => {
-        const matchCat = cat === "All" || item.category === cat;
-        const matchQ = !q ||
-          item.name.toLowerCase().includes(q) ||
-          item.brand.toLowerCase().includes(q) ||
-          item.movement.toLowerCase().includes(q) ||
-          item.id.toLowerCase().includes(q);
-        return matchCat && matchQ;
-      });
-
-      if (sort === "low") list.sort((a, b) => a.price - b.price);
-      if (sort === "high") list.sort((a, b) => b.price - a.price);
-
-      const $tbody = $("#priceListBody");
-      $tbody.empty();
-      if (!list.length) {
-        $tbody.append(`<tr><td colspan="7" class="text-center py-4 text-muted">No matching watches or clocks found.</td></tr>`);
-        return;
-      }
-      list.forEach(item => {
-        $tbody.append(`
-          <tr>
-            <td class="fw-semibold" style="color: var(--gold);">${item.id}</td>
-            <td class="fw-semibold text-dark">${item.name}</td>
-            <td>${item.brand}</td>
-            <td><span class="category-label">${item.category}</span></td>
-            <td class="small text-muted">${item.movement}</td>
-            <td class="fw-bold text-dark">$${item.price.toLocaleString()}</td>
-            <td class="text-end">
-              <button class="btn btn-sm btn-outline-heritage view-watch-btn" data-id="${item.id}">Inspect</button>
-            </td>
-          </tr>
-        `);
-      });
-    }
-
-    function openWatchModal(id) {
-      const item = watchCatalog.find(w => w.id === id);
-      if (!item) return;
-      selectedModalWatch = item;
-      $("#modalWatchCategory").text(item.category);
-      $("#modalWatchTitle").text(item.name);
-      $("#modalWatchPhotoBox").toggleClass("photo-contain", item.fitMode === "contain");
-      $("#modalWatchImg")
-        .off("error")
-        .on("error", function () { this.src = item.fallback; })
-        .attr("src", item.image)
-        .attr("alt", item.name);
-      $("#modalWatchPrice").text("$" + item.price.toLocaleString());
-      $("#modalWatchDesc").text(item.description);
-      $("#modalWatchId").text(item.id);
-      $("#modalWatchBrand").text(item.brand);
-      $("#modalWatchMovement").text(item.movement);
-      $("#modalWatchCase").text(item.caseMaterial);
-      $("#modalWatchWater").text(item.waterResistance);
-      $("#modalWatchWarranty").text(item.warranty);
-      new bootstrap.Modal(document.getElementById("watchDetailModal")).show();
-    }
-
-    // =========================================================================
-    // 3. SERVICE & APPRAISAL ESTIMATOR
-    // =========================================================================
-    function updateServiceEstimate() {
-      const watchType = $("#estWatchType").val();
-      const serviceType = $("#estServiceType").val();
-      const matrix = {
-        luxury:  { overhaul: ["$420 – $650", "10–14 Business Days"], appraisal: ["$125", "24–48 Hours"], seal: ["$95 – $140", "Same / Next Day"], restore: ["$320 – $580", "2–3 Weeks"] },
-        vintage: { overhaul: ["$380 – $590", "12–16 Business Days"], appraisal: ["$145", "48 Hours"],      seal: ["$85 – $120", "1–2 Business Days"], restore: ["$400 – $750", "3–4 Weeks"] },
-        quartz:  { overhaul: ["$140 – $220", "5–7 Business Days"],   appraisal: ["$85", "24 Hours"],       seal: ["$45 – $75", "Same Day"],           restore: ["$160 – $260", "7–10 Business Days"] },
-        smart:   { overhaul: ["$120 – $190", "3–5 Business Days"],   appraisal: ["$65", "24 Hours"],       seal: ["$55 – $85", "1–2 Business Days"],  restore: ["$110 – $180", "5–7 Business Days"] },
-        clock:   { overhaul: ["$290 – $480", "10–14 Business Days"], appraisal: ["$135", "48 Hours"],      seal: ["$90 – $150", "3–5 Business Days"], restore: ["$350 – $620", "2–3 Weeks"] }
-      };
-      const [cost, time] = (matrix[watchType] && matrix[watchType][serviceType]) || ["$150 – $300", "5–10 Business Days"];
-      $("#estCostDisplay").text(cost);
-      $("#estTimeDisplay").text(time);
-    }
-
-    // =========================================================================
-    // 4. SPA NAVIGATION WITH JQUERY FADE-OUT / FADE-IN TRANSITIONS
-    // =========================================================================
-    function navigateToSection(sectionKey, category = null) {
-      const $current = $(".spa-section.active-section");
-      const $target = $(`#section-${sectionKey}`);
-      if (!$target.length) return;
-
-      $(".navbar-nav .nav-link").removeClass("active");
-      $(`.navbar-nav .nav-link[data-nav="${sectionKey}"]`).addClass("active");
-
-      const navEl = document.getElementById("mainNav");
-      if (navEl && navEl.classList.contains("show")) {
-        bootstrap.Collapse.getOrCreateInstance(navEl).hide();
-      }
-
-      if ($current.attr("id") === $target.attr("id")) {
-        if (sectionKey === "products" && category) renderProducts(category);
-        return;
-      }
-
-      $current.fadeOut(180, function () {
-        $current.removeClass("active-section");
-        if (sectionKey === "products") {
-          renderProducts(category || activeCategory);
-        }
-        $target.fadeIn(260).addClass("active-section");
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      });
-    }
-
-    // =========================================================================
-    // 5. VISITOR COUNTER (RESETS TO 1 ON PAGE RELOAD) & LIVE TICKER / CLOCKS
-    // =========================================================================
-    function initVisitorCounter() {
-      const currentVisitors = 1;
-      $("#visitorCountDisplay").text(String(currentVisitors));
-    }
-
-    function updateWorldClocks() {
-      const now = new Date();
-      const fmt = tz => new Intl.DateTimeFormat("en-US", {
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit",
-        hour12: true,
-        timeZone: tz
-      }).format(now);
-      $("#clockGeneva").text(fmt("Europe/Zurich"));
-      $("#clockNewYork").text(fmt("America/New_York"));
-      $("#clockKarachi").text(fmt("Asia/Karachi"));
-    }
-
-    function initLiveTicker() {
-      let locationString = "Flagship Showroom Network";
-      if (navigator.geolocation) {
-        navigator.geolocation.getCurrentPosition(
-          pos => {
-            const lat = pos.coords.latitude.toFixed(2);
-            const lon = pos.coords.longitude.toFixed(2);
-            locationString = `Your Location: ${lat}° N, ${lon}° E`;
-          },
-          () => {
-            locationString = "Location: Global Showroom Network (Allow GPS for Coordinates)";
-          },
-          { timeout: 6000 }
-        );
-      }
-
-      function updateTicker() {
-        const now = new Date();
-        const dateStr = now.toLocaleDateString(undefined, { weekday: "short", year: "numeric", month: "short", day: "numeric" });
-        const timeStr = now.toLocaleTimeString();
-        $("#tickerText").text(
-          `ALBERTO WATCH COMPANY  •  ${dateStr}  |  ${timeStr}  |  ${locationString}  •  22 Curated Rolex, Bulova, Citizen Eco-Drive, Michael Kors & Heritage Clocks`
-        );
-        updateWorldClocks();
-      }
-
-      updateTicker();
-      setInterval(updateTicker, 1000);
-    }
-
-    // =========================================================================
-    // 6. PAGE INITIALIZATION & EVENTS
-    // =========================================================================
-    $(document).ready(function () {
-      initVisitorCounter();
-      initLiveTicker();
-      updateServiceEstimate();
-      renderProducts("All");
-      renderGallery("All");
-      renderPriceList();
-
-      // Fade-in / Fade-out Products Dropdown on Hover
-      $("#productsDropdownItem").hover(
-        function () { $("#productsDropdownMenu").stop(true, true).fadeIn(190); },
-        function () { $("#productsDropdownMenu").stop(true, true).fadeOut(170); }
-      );
-
-      // SPA Menu Routing
-      $(document).on("click", "[data-nav]", function (e) {
-        e.preventDefault();
-        const target = $(this).data("nav");
-        const cat = $(this).data("category") || null;
-        $("#productsDropdownMenu").fadeOut(120);
-        navigateToSection(target, cat);
-      });
-
-      // Products Category Tabs, Brand Filter, Search & Sort
-      $(document).on("click", "#categoryFilterBar .filter-tab", function () {
-        renderProducts($(this).data("filter"));
-      });
-      $("#productSearchInput").on("input", function () { renderProducts(activeCategory); });
-      $("#productBrandSelect, #productSortSelect").on("change", function () { renderProducts(activeCategory); });
-
-      // Gallery Category Tabs
-      $(document).on("click", "#galleryFilterBar .filter-tab", function () {
-        renderGallery($(this).data("gal-filter"));
-      });
-
-      // Watch Comparison Toggle
-      $(document).on("click", "[data-compare]", function (e) {
-        e.stopPropagation();
-        const id = $(this).data("compare");
-        const idx = compareIds.indexOf(id);
-        if (idx > -1) {
-          compareIds.splice(idx, 1);
-          $(this).removeClass("selected").text("+ Compare");
-        } else {
-          if (compareIds.length >= 3) {
-            alert("You can compare up to 3 timepieces at once.");
-            return;
-          }
-          compareIds.push(id);
-          $(this).addClass("selected").text("✓ Compared");
-        }
-        updateCompareTray();
-      });
-
-      $("#openCompareModalBtn").on("click", openCompareModal);
-      $("#clearCompareBtn").on("click", function () {
-        compareIds = [];
-        $(".btn-compare-toggle").removeClass("selected").text("+ Compare");
-        updateCompareTray();
-      });
-
-      // Wishlist Toggle & Modal
-      $(document).on("click", "[data-wish]", function (e) {
-        e.stopPropagation();
-        const id = $(this).data("wish");
-        const idx = wishlistIds.indexOf(id);
-        if (idx > -1) {
-          wishlistIds.splice(idx, 1);
-          $(this).removeClass("saved").text("♡");
-        } else {
-          wishlistIds.push(id);
-          $(this).addClass("saved").text("♥");
-        }
-        updateWishlistBadge();
-      });
-
-      $("#openWishlistBtn").on("click", openWishlistModal);
-
-      $(document).on("click", "[data-remove-wish]", function () {
-        const id = $(this).data("remove-wish");
-        wishlistIds = wishlistIds.filter(x => x !== id);
-        $(`[data-wish="${id}"]`).removeClass("saved").text("♡");
-        updateWishlistBadge();
-        const inst = bootstrap.Modal.getInstance(document.getElementById("wishlistModal"));
-        if (inst) inst.hide();
-        setTimeout(openWishlistModal, 180);
-      });
-
-      $("#wishlistInquireBtn").on("click", function () {
-        const inst = bootstrap.Modal.getInstance(document.getElementById("wishlistModal"));
-        if (inst) inst.hide();
-        const names = wishlistIds.map(id => {
-          const w = watchCatalog.find(item => item.id === id);
-          return w ? `${w.name} (${w.id})` : id;
-        }).join(", ");
-        $("#conSubject").val(`Shortlist Inquiry: ${wishlistIds.length} Saved Timepieces`);
-        $("#conMessage").val(`Hello, I would like availability and private viewing details for my saved pieces: ${names}.`);
-        navigateToSection("contact");
-      });
-
-      // Detail Modal Trigger
-      $(document).on("click", ".view-watch-btn", function () {
-        openWatchModal($(this).data("id"));
-      });
-
-      // Modal Inquire -> Contact Form Prefill
-      $("#modalInquireBtn").on("click", function () {
-        const modalInstance = bootstrap.Modal.getInstance(document.getElementById("watchDetailModal"));
-        if (modalInstance) modalInstance.hide();
-        if (selectedModalWatch) {
-          $("#conSubject").val(`Inquiry: ${selectedModalWatch.name} (${selectedModalWatch.id})`);
-        }
-        navigateToSection("contact");
-      });
-
-      // Price List Filters
-      $("#priceSearchInput").on("input", renderPriceList);
-      $("#priceCategorySelect, #priceSortSelect").on("change", renderPriceList);
-
-      // Service Estimator
-      $("#estWatchType, #estServiceType").on("change", updateServiceEstimate);
-
-      // Support Form Confirmation
-      $("#supportForm").on("submit", function (e) {
-        e.preventDefault();
-        const name = $("#supName").val().trim();
-        const service = $("#supService").val();
-        $("#supportFeedback")
-          .removeClass("d-none")
-          .text(`Thank you, ${name}. Our watchmaking workshop has received your request for "${service}".`);
-        this.reset();
-      });
-
-      // Contact Form Confirmation
-      $("#contactForm").on("submit", function (e) {
-        e.preventDefault();
-        const name = $("#conName").val().trim();
-        $("#contactFeedback")
-          .removeClass("d-none")
-          .text(`Thank you, ${name}. Your note has been sent to our Fifth Avenue desk and we will reply shortly.`);
-        this.reset();
-      });
-
-      // Back to Top Button Visibility & Action
-      $(window).on("scroll", function () {
-        if ($(this).scrollTop() > 260) {
-          $("#backToTopBtn").css("display", "flex");
-        } else {
-          $("#backToTopBtn").hide();
-        }
-      });
-      $("#backToTopBtn").on("click", function () {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      });
+        this.classList.add("active");
+        displayProducts(this.dataset.category);
     });
-  </script>
+});
+
+function showProductDetails(id) {
+    const product = products.find(item => item.id === id);
+
+    if (!product) return;
+
+    const body = document.getElementById("productModalBody");
+
+    if (!body) return;
+
+    body.innerHTML = `
+        <div class="row g-4 align-items-center">
+            <div class="col-md-6">
+                <img src="${product.image}" alt="${product.name}" class="modal-product-image">
+            </div>
+            <div class="col-md-6 modal-product-info">
+                <span class="eyebrow">${product.category} COLLECTION</span>
+                <h3>${product.name}</h3>
+                <h4 class="product-price my-3">${formatPrice(product.price)}</h4>
+                <p>${product.description}</p>
+                <p><strong>Movement:</strong> ${product.movement}</p>
+                <p><strong>Product ID:</strong> AB-${product.id}</p>
+                <button class="btn btn-gold w-100" onclick="addToCart(${product.id})">
+                    Add to Shopping Bag
+                </button>
+            </div>
+        </div>
+    `;
+
+    bootstrap.Modal.getOrCreateInstance(
+        document.getElementById("productModal")
+    ).show();
+}
+
+function addToCart(id) {
+    const product = products.find(item => item.id === id);
+
+    if (!product) return;
+
+    const existing = cart.find(item => item.id === id);
+
+    if (existing) {
+        existing.quantity++;
+    } else {
+        cart.push({ ...product, quantity: 1 });
+    }
+
+    saveCart();
+    updateCart();
+
+    const productModal = document.getElementById("productModal");
+
+    if (productModal) {
+        bootstrap.Modal.getInstance(productModal)?.hide();
+    }
+}
+
+function saveCart() {
+    localStorage.setItem("albertoCart", JSON.stringify(cart));
+}
+
+
+
+
+function updateCart() {
+    const cartCount = document.getElementById("cartCount");
+    const drawerItems = document.getElementById("drawerCartItems");
+    const drawerTotal = document.getElementById("drawerCartTotal");
+
+    let total = 0;
+    let count = 0;
+
+    cart.forEach(item => {
+        total += item.price * item.quantity;
+        count += item.quantity;
+    });
+
+    if (cartCount) cartCount.textContent = count;
+    if (drawerTotal) drawerTotal.textContent = formatPrice(total);
+
+    if (drawerItems) {
+        if (cart.length === 0) {
+            drawerItems.innerHTML = `
+                <div class="cart-empty">
+                    <i class="bi bi-bag-x"></i>
+                    <h4>Your Bag is Empty</h4>
+                    <p>Discover your perfect timepiece.</p>
+                    <a href="products.html" class="btn btn-gold">
+                        Explore Collection
+                    </a>
+                </div>
+            `;
+        } else {
+            drawerItems.innerHTML = cart.map(item => `
+                <div class="drawer-cart-item">
+
+                    <img src="${item.image}" alt="${item.name}">
+
+                    <div class="drawer-item-info">
+                        <h6>${item.name}</h6>
+                        <p>${formatPrice(item.price)}</p>
+
+                        <div class="drawer-quantity">
+                            <button onclick="changeQuantity(${item.id}, -1)">−</button>
+                            <span>${item.quantity}</span>
+                            <button onclick="changeQuantity(${item.id}, 1)">+</button>
+                        </div>
+                    </div>
+
+                    <button class="drawer-remove"
+                        onclick="removeFromCart(${item.id})">
+                        <i class="bi bi-trash"></i>
+                    </button>
+
+                </div>
+            `).join("");
+        }
+    }
+
+    const oldCartItems = document.getElementById("cartItems");
+    const oldCartTotal = document.getElementById("cartTotal");
+
+    if (oldCartItems) {
+        oldCartItems.innerHTML = cart.length
+            ? createCartItems(false)
+            : '<p class="text-center">Your shopping bag is empty.</p>';
+    }
+
+    if (oldCartTotal) {
+        oldCartTotal.textContent = formatPrice(total);
+    }
+}
+function createCartItems(showImages) {
+    return cart.map(item => `
+        <div class="cart-item">
+            ${showImages ? `
+                <img src="${item.image}" alt="${item.name}" class="cart-product-image">
+            ` : ""}
+
+            <div class="cart-product-details">
+                <h6>${item.name}</h6>
+                <p>${formatPrice(item.price)}</p>
+            </div>
+
+            <div class="d-flex align-items-center gap-2">
+                <button onclick="changeQuantity(${item.id}, -1)">
+                    <i class="bi bi-dash-circle"></i>
+                </button>
+
+                <span>${item.quantity}</span>
+
+                <button onclick="changeQuantity(${item.id}, 1)">
+                    <i class="bi bi-plus-circle"></i>
+                </button>
+
+                <button onclick="removeFromCart(${item.id})">
+                    <i class="bi bi-trash"></i>
+                </button>
+            </div>
+        </div>
+    `).join("");
+}
+
+function checkoutMessage() {
+    alert("Thank you for shopping with Alberto! Online checkout is not connected yet.");
+}
+
+
+function removeFromCart(id) {
+    cart = cart.filter(product => product.id !== id);
+    saveCart();
+    updateCart();
+}
+
+function displayPriceList() {
+    const table = document.getElementById("priceTableBody");
+
+    if (!table) return;
+
+    table.innerHTML = products.map(product => `
+        <tr>
+            <td>${product.name}</td>
+            <td>${product.category}</td>
+            <td>${product.movement}</td>
+            <td class="product-price">${formatPrice(product.price)}</td>
+        </tr>
+    `).join("");
+}
+
+function displayDateTime() {
+    const element = document.getElementById("liveDateTime");
+
+    if (!element) return;
+
+    const now = new Date();
+
+    const date = now.toLocaleDateString("en-US", {
+        weekday: "long",
+        year: "numeric",
+        month: "long",
+        day: "numeric"
+    });
+
+    const time = now.toLocaleTimeString("en-US");
+
+    element.textContent = `DATE: ${date} | TIME: ${time}`;
+}
+
+function updateVisitorCount() {
+    const element = document.getElementById("visitorCount");
+
+    if (!element) return;
+
+    let visits = Number(localStorage.getItem("albertoVisits")) || 0;
+
+    if (!sessionStorage.getItem("albertoSession")) {
+        visits++;
+        localStorage.setItem("albertoVisits", visits);
+        sessionStorage.setItem("albertoSession", "active");
+    }
+
+    element.textContent = visits.toLocaleString();
+}
+
+function setupGallery() {
+    document.querySelectorAll(".gallery-item img").forEach(image => {
+        image.addEventListener("click", function() {
+            const preview = document.getElementById("galleryPreview");
+
+            if (!preview) return;
+
+            preview.src = this.src;
+
+            bootstrap.Modal.getOrCreateInstance(
+                document.getElementById("galleryModal")
+            ).show();
+        });
+    });
+}
+
+function setupContactForm() {
+    const form = document.getElementById("contactForm");
+
+    if (!form) return;
+
+    form.addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const name = document.getElementById("contactName").value.trim();
+        const email = document.getElementById("contactEmail").value.trim();
+        const subject = document.getElementById("contactSubject").value.trim();
+        const message = document.getElementById("contactMessage").value.trim();
+
+        const feedback = document.getElementById("formMessage");
+
+        if (!name || !email || !subject || !message) {
+            feedback.style.color = "#ff7777";
+            feedback.textContent = "Please complete all fields.";
+            return;
+        }
+
+        feedback.style.color = "#c9a45c";
+        feedback.textContent = `Thank you, ${name}. Your message has been received in this demonstration.`;
+
+        form.reset();
+    });
+}
+
+function setupNavigation() {
+    const currentPage = location.pathname.split("/").pop() || "index.html";
+
+    document.querySelectorAll(".navbar .nav-link").forEach(link => {
+        const linkPage = link.getAttribute("href");
+
+        if (linkPage === currentPage) {
+            link.classList.add("active");
+        } else {
+            link.classList.remove("active");
+        }
+
+        link.addEventListener("click", function() {
+            const navbar = document.getElementById("mainNavbar");
+
+            if (navbar && navbar.classList.contains("show")) {
+                bootstrap.Collapse.getOrCreateInstance(navbar).hide();
+            }
+        });
+    });
+}
+function changeQuantity(id, amount) {
+    const item = cart.find(product => product.id === id);
+
+    if (!item) return;
+
+    item.quantity += amount;
+
+    if (item.quantity <= 0) {
+        cart = cart.filter(product => product.id !== id);
+    }
+
+    saveCart();
+    updateCart();
+}
+
+function setupCartDrawer() {
+    const toggle = document.getElementById("cartToggle");
+    const drawer = document.getElementById("cartDrawer");
+    const overlay = document.getElementById("cartOverlay");
+    const close = document.getElementById("closeCart");
+
+    if (!toggle || !drawer || !overlay || !close) return;
+
+    function openCart() {
+        drawer.classList.add("active");
+        overlay.classList.add("active");
+        document.body.classList.add("cart-open");
+    }
+
+    function closeCart() {
+        drawer.classList.remove("active");
+        overlay.classList.remove("active");
+        document.body.classList.remove("cart-open");
+    }
+
+    toggle.addEventListener("click", function(event) {
+        event.preventDefault();
+        openCart();
+    });
+
+    close.addEventListener("click", closeCart);
+    overlay.addEventListener("click", closeCart);
+
+    document.addEventListener("keydown", function(event) {
+        if (event.key === "Escape") closeCart();
+    });
+}
+function initializeWebsite() {
+    const year = document.getElementById("year");
+
+    if (year) {
+        year.textContent = new Date().getFullYear();
+    }
+setupCartDrawer();
+    displayProducts();
+    displayFeaturedProducts();
+    displayPriceList();
+    updateCart();
+    updateVisitorCount();
+    displayDateTime();
+    setupGallery();
+    setupContactForm();
+    setupNavigation();
+
+    setInterval(displayDateTime, 1000);
+}
+
+document.addEventListener("DOMContentLoaded", initializeWebsite);
+function checkoutMessage() {
+    window.location.href = "contact.html";
+}
+</script>
 </body>
 </html>
